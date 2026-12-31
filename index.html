@@ -719,30 +719,42 @@ function submitTest() {
   lastTotal = total;
 
   const pct = total ? Math.round(score / total * 100) : 0;
-  let html = `<div style="padding:16px;border-radius:10px;background:#f0faf7;border:1px solid #0e7c66;margin-bottom:20px">
-    <div style="font-size:22px;font-weight:800">Score: ${score} / ${total}</div>
-    <div style="color:#5b6472">${pct}%</div>
-  </div>`;
 
-  examQuestions.forEach((q, idx) => {
-    const chosen = userAnswers[idx];
-    const ok = chosen === q.a;
-    html += `<div style="margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #e3e7ee">
-      <p style="font-weight:700;margin:0 0 8px">${idx + 1}. ${q.q}</p>`;
-    q.o.forEach((opt, oi) => {
-      let style = 'padding:8px 10px;border-radius:6px;margin-bottom:4px;';
-      let mark = '';
-      if (oi === q.a) { style += 'background:#e6f7ee;border:1px solid #0e7c66;'; mark = ' ✅'; }
-      if (oi === chosen && !ok) { style += 'background:#fdecec;border:1px solid #d64545;'; mark = ' ❌'; }
-      html += `<div style="${style}">${opt}${mark}</div>`;
+  if (currentMode === 'exam') {
+    // Экзамен: студент НЕ видит ответы, правильные варианты и пояснения
+    const html = `<div style="padding:24px;border-radius:10px;background:#f0faf7;border:1px solid #0e7c66;text-align:center">
+      <div style="font-size:22px;font-weight:800;margin-bottom:8px">Exam submitted</div>
+      <div style="color:#5b6472">Answers are hidden. Enter your name below and send the result to your teacher.</div>
+    </div>`;
+    document.getElementById('test-content').innerHTML = html;
+  } else {
+    // Практический тест: полный разбор, как раньше
+    let html = `<div style="padding:16px;border-radius:10px;background:#f0faf7;border:1px solid #0e7c66;margin-bottom:20px">
+      <div style="font-size:22px;font-weight:800">Score: ${score} / ${total}</div>
+      <div style="color:#5b6472">${pct}%</div>
+    </div>`;
+
+    examQuestions.forEach((q, idx) => {
+      const chosen = userAnswers[idx];
+      const ok = chosen === q.a;
+      html += `<div style="margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #e3e7ee">
+        <p style="font-weight:700;margin:0 0 8px">${idx + 1}. ${q.q}</p>`;
+      q.o.forEach((opt, oi) => {
+        let style = 'padding:8px 10px;border-radius:6px;margin-bottom:4px;';
+        let mark = '';
+        if (oi === q.a) { style += 'background:#e6f7ee;border:1px solid #0e7c66;'; mark = ' ✅'; }
+        if (oi === chosen && !ok) { style += 'background:#fdecec;border:1px solid #d64545;'; mark = ' ❌'; }
+        html += `<div style="${style}">${opt}${mark}</div>`;
+      });
+      if (q.e) {
+        html += `<div style="font-size:14px;color:#5b6472;margin-top:6px"><b>Explanation:</b> ${q.e}</div>`;
+      }
+      html += `</div>`;
     });
-    if (q.e) {
-      html += `<div style="font-size:14px;color:#5b6472;margin-top:6px"><b>Explanation:</b> ${q.e}</div>`;
-    }
-    html += `</div>`;
-  });
 
-  document.getElementById('test-content').innerHTML = html;
+    document.getElementById('test-content').innerHTML = html;
+  }
+
   document.getElementById('test-submit').style.display = 'none';
   document.getElementById('test-timer').style.display = 'none';
   document.getElementById('test-restart').style.display = 'block';
@@ -751,7 +763,7 @@ function submitTest() {
     document.getElementById('send-block').style.display = 'block';
   }
 }
-
+  
 function sendToYandex() {
   const nameInput = document.getElementById('student-name-input');
   const statusEl = document.getElementById('send-status');
