@@ -271,7 +271,10 @@ ul.ref,ol.ref{margin:10px 0;padding-left:22px}ul.ref li,ol.ref li{margin:4px 0}
 <div class="miss">⚠️ DON'T MISS THIS: discharge + dysuria in a man = urethritis until proven otherwise; confirm with NAAT/smear; treat the partner; screen for HIV and syphilis.</div>
 </section>
 
-<div class="testbtn" style="background:#c3cad4;cursor:not-allowed;color:#fff">Practice Test 2 — in development</div>
+<div style="display:flex;gap:12px;margin:18px 0">
+  <a class="testbtn" href="#" onclick="openTest(event,'practice',2);return false" style="flex:1">Take Practice Test 2 →</a>
+  <button class="testbtn" onclick="openTest(event,'exam',2)" style="flex:1;background:#d64545;border:none;cursor:pointer">🎓 Exam Mode M2 (10 Q, 15 min)</button>
+</div>
 <div class="testnote">Tests for Modules 2–5 are still being written. Module 1 tests are available above.</div>
 <div class="navrow"><a href="#m1">← Module 1</a><a href="#top">↑ Contents</a><a href="#m3">Next: Module 3 →</a></div>
 
@@ -338,7 +341,10 @@ ul.ref,ol.ref{margin:10px 0;padding-left:22px}ul.ref li,ol.ref li{margin:4px 0}
 <div class="miss">⚠️ DON'T MISS THIS: fever that won't break on correct antibiotics → look for a drainable collection. Gas in the kidney or under perineal skin → act now. Pain out of proportion in the perineum → Fournier → surgery immediately.</div>
 </section>
 
-<div class="testbtn" style="background:#c3cad4;cursor:not-allowed;color:#fff">Practice Test 3 — in development</div>
+<div style="display:flex;gap:12px;margin:18px 0">
+  <a class="testbtn" href="#" onclick="openTest(event,'practice',3);return false" style="flex:1">Take Practice Test 3 →</a>
+  <button class="testbtn" onclick="openTest(event,'exam',3)" style="flex:1;background:#d64545;border:none;cursor:pointer">🎓 Exam Mode M3 (10 Q, 15 min)</button>
+</div>
 <div class="testnote">Tests for Modules 2–5 are still being written. Module 1 tests are available above.</div>
 <div class="navrow"><a href="#m2">← Module 2</a><a href="#top">↑ Contents</a><a href="#m4">Next: Module 4 →</a></div>
 
@@ -413,7 +419,10 @@ ul.ref,ol.ref{margin:10px 0;padding-left:22px}ul.ref li,ol.ref li{margin:4px 0}
 </div>
 </section>
 
-<div class="testbtn" style="background:#c3cad4;cursor:not-allowed;color:#fff">Practice Test 4 — in development</div>
+<div style="display:flex;gap:12px;margin:18px 0">
+  <a class="testbtn" href="#" onclick="openTest(event,'practice',4);return false" style="flex:1">Take Practice Test 4 →</a>
+  <button class="testbtn" onclick="openTest(event,'exam',4)" style="flex:1;background:#d64545;border:none;cursor:pointer">🎓 Exam Mode M4 (10 Q, 15 min)</button>
+</div>
 <div class="testnote">Tests for Modules 2–5 are still being written. Module 1 tests are available above.</div>
 <div class="navrow"><a href="#m3">← Module 3</a><a href="#top">↑ Contents</a><a href="#m5">Next: Module 5 →</a></div>
 
@@ -526,7 +535,11 @@ Immunosuppression/transplant</div>
 </section>
 
 <!-- KEY TAKE-HOME POINTS -->
-<section id="summary">
+<div style="display:flex;gap:12px;margin:18px 0">
+  <a class="testbtn" href="#" onclick="openTest(event,'practice',5);return false" style="flex:1">Take Practice Test 5 →</a>
+  <button class="testbtn" onclick="openTest(event,'exam',5)" style="flex:1;background:#d64545;border:none;cursor:pointer">🎓 Exam Mode M5 (10 Q, 15 min)</button>
+</div>
+  <section id="summary">
 <h3 class="sec">Key Take-Home Points</h3>
 <ol class="ref">
 <li>Bacteriuria and pyuria are findings, not diagnoses.</li>
@@ -602,31 +615,113 @@ Immunosuppression/transplant</div>
 </div>
 
 <script>
-// ================= БАЗА ВОПРОСОВ MODULE 1 =================
+// ================= БАНК ВОПРОСОВ =================
 const M1_QUESTIONS = [
-  {q:"The Kass criterion for significant bacteriuria in clean-catch midstream urine is:",o:["≥10² CFU/mL","≥10³ CFU/mL","≥10⁴ CFU/mL","≥10⁵ CFU/mL"],a:3,e:"Kass criterion: ≥10⁵ CFU/mL in clean-catch midstream urine. Lower thresholds apply if symptomatic (≥10³).",l:"#definitions"},
-  {q:"The most common pathogen in uncomplicated acute cystitis is:",o:["Klebsiella pneumoniae","Escherichia coli","Proteus mirabilis","Enterococcus faecalis"],a:1,e:"E. coli causes 70–95% of uncomplicated UTIs.",l:"#etiology"},
-  {q:"A 19-year-old sexually active woman with dysuria grows a Gram-positive, coagulase-negative, novobiocin-resistant coccus. The organism is:",o:["Staphylococcus aureus","Staphylococcus saprophyticus","Enterococcus faecalis","Streptococcus agalactiae"],a:1,e:"Novobiocin resistance distinguishes S. saprophyticus from other coagulase-negative staphylococci.",l:"#etiology"},
-  {q:"Which patient has a COMPLICATED UTI by definition?",o:["22-year-old non-pregnant woman, first episode of cystitis, normal urinary tract","30-year-old non-pregnant woman, second episode of cystitis, normal urinary tract","24-year-old man with acute cystitis","28-year-old non-pregnant woman with recurrent cystitis, no structural abnormality"],a:2,e:"Any UTI in a male is complicated by definition.",l:"#definitions"},
-  {q:"Which organism produces urease, alkalinises urine and promotes struvite stone formation?",o:["E. coli","Proteus mirabilis","Enterococcus faecalis","Chlamydia trachomatis"],a:1,e:"Proteus urease alkalinises urine → struvite stones.",l:"#etiology"},
-  {q:"Which adhesin is most closely associated with PYELONEPHRITIS rather than cystitis?",o:["Type 1 fimbriae","P fimbriae","Curli","Type IV pili"],a:1,e:"P fimbriae bind renal epithelium; Type 1 fimbriae bind bladder urothelium.",l:"#etiology"},
-  {q:"Type 1 fimbriae (FimH) mediate bacterial adherence primarily to:",o:["Renal tubular epithelium","Bladder urothelial umbrella cells (uroplakin)","Prostatic ductal epithelium","Vaginal squamous epithelium"],a:1,e:"FimH adhesin binds uroplakin on bladder umbrella cells.",l:"#etiology"},
-  {q:"RELAPSE is best defined as:",o:["A different organism isolated 4 weeks after therapy","The same organism recurring within 2 weeks of completing therapy","Any UTI occurring 6 months after treatment","A new organism isolated within 48 hours of admission"],a:1,e:"Relapse = same organism ≤2 weeks after therapy → search for persistent focus.",l:"#definitions"},
-  {q:"Recurrent UTI is defined as:",o:["≥1 episode per year","≥2 episodes in 6 months or ≥3 in 12 months","≥5 episodes in 2 years","Any episode after catheter removal"],a:1,e:"Recurrent UTI: ≥2 episodes in 6 months or ≥3 in 12 months.",l:"#definitions"},
-  {q:"The most common route of urinary tract infection is:",o:["Haematogenous","Lymphatic","Ascending","Direct extension from a bowel fistula"],a:2,e:"Ascending route is the dominant mechanism of infection.",l:"#etiology"},
-  {q:"A renal CORTICAL abscess arising by haematogenous spread is most often caused by:",o:["E. coli","Staphylococcus aureus","Proteus mirabilis","Candida albicans"],a:1,e:"Haematogenous cortical abscess is most often caused by S. aureus.",l:"#etiology"},
-  {q:"Tamm–Horsfall protein (uromodulin) is:",o:["A bacterial virulence factor","A urinary glycoprotein that inhibits bacterial adherence","An enzyme that alkalinises urine","A marker of glomerular injury"],a:1,e:"Uromodulin inhibits bacterial adherence — a host defence factor.",l:"#etiology"},
-  {q:"The approximate daily risk of acquiring bacteriuria with an indwelling urethral catheter is:",o:["<0.1% per day","3–8% per day","25% per day","50% per day"],a:1,e:"Catheter-associated bacteriuria risk: 3–8% per day.",l:"#etiology"},
-  {q:"Pyuria is defined as:",o:["≥10 WBC/mm³ in uncentrifuged urine","≥100 RBC/mm³","≥10⁵ CFU/mL","Protein >300 mg/L"],a:0,e:"Pyuria: ≥10 WBC/mm³ in uncentrifuged urine.",l:"#definitions"},
-  {q:"Which of the following uropathogens is GRAM-POSITIVE?",o:["Klebsiella pneumoniae","Pseudomonas aeruginosa","Enterococcus faecalis","Proteus mirabilis"],a:2,e:"Enterococcus is a Gram-positive coccus.",l:"#etiology"},
-  {q:"Extended-spectrum beta-lactamases (ESBL) hydrolyse:",o:["Carbapenems","Extended-spectrum cephalosporins such as cefotaxime","Nitrofurantoin","Aminoglycosides"],a:1,e:"ESBLs hydrolyse extended-spectrum cephalosporins but not carbapenems.",l:"#etiology"},
-  {q:"Biofilm formation on a urinary catheter:",o:["Increases bacterial susceptibility to antibiotics","Protects bacteria from antibiotics and host defences","Prevents bacteriuria","Consists exclusively of host proteins"],a:1,e:"Biofilm confers tolerance to antibiotics and immune clearance.",l:"#etiology"},
-  {q:"The main physiological change predisposing pregnant women to pyelonephritis is:",o:["Increased bladder capacity","Progesterone-induced ureteric smooth-muscle relaxation with mechanical compression causing urinary stasis","Decreased urinary glucose excretion","Increased urine osmolality"],a:1,e:"Progesterone relaxes ureteric smooth muscle + uterine compression → urinary stasis.",l:"#etiology"},
-  {q:"The most common predisposing factor for complicated UTI in elderly men is:",o:["Benign prostatic hyperplasia with bladder outlet obstruction","Category III chronic pelvic pain syndrome","Varicocele","Hydrocele"],a:0,e:"BPH with bladder outlet obstruction is the main risk factor in elderly men.",l:"#etiology"},
-  {q:"A urine dipstick NITRITE test may be falsely negative with:",o:["E. coli","Enterococcus faecalis","Klebsiella pneumoniae","Proteus mirabilis"],a:1,e:"Enterococci do not reduce nitrates → nitrite test may be negative despite UTI.",l:"#definitions"}
+  {bank:1,q:"The Kass criterion for significant bacteriuria in clean-catch midstream urine is:",o:["≥10² CFU/mL","≥10³ CFU/mL","≥10⁴ CFU/mL","≥10⁵ CFU/mL"],a:3,e:"Kass criterion: ≥10⁵ CFU/mL in clean-catch midstream urine."},
+  {bank:2,q:"The most common pathogen in uncomplicated acute cystitis is:",o:["Klebsiella pneumoniae","Escherichia coli","Proteus mirabilis","Enterococcus faecalis"],a:1,e:"E. coli causes 70–95% of uncomplicated UTIs."},
+  {bank:3,q:"A 19-year-old sexually active woman with dysuria grows a Gram-positive, coagulase-negative, novobiocin-resistant coccus. The organism is:",o:["Staphylococcus aureus","Staphylococcus saprophyticus","Enterococcus faecalis","Streptococcus agalactiae"],a:1,e:"Novobiocin resistance distinguishes S. saprophyticus."},
+  {bank:4,q:"Which patient has a COMPLICATED UTI by definition?",o:["22-year-old non-pregnant woman, first episode, normal tract","30-year-old non-pregnant woman, second episode, normal tract","24-year-old man with acute cystitis","28-year-old non-pregnant woman with recurrent cystitis, no structural abnormality"],a:2,e:"Any UTI in a male is complicated."},
+  {bank:5,q:"Which organism produces urease, alkalinises urine and promotes struvite stone formation?",o:["E. coli","Proteus mirabilis","Enterococcus faecalis","Chlamydia trachomatis"],a:1,e:"Proteus urease → alkaline urine → struvite stones."},
+  {bank:6,q:"Which adhesin is most closely associated with PYELONEPHRITIS rather than cystitis?",o:["Type 1 fimbriae","P fimbriae","Curli","Type IV pili"],a:1,e:"P fimbriae bind renal epithelium."},
+  {bank:7,q:"Type 1 fimbriae (FimH) mediate bacterial adherence primarily to:",o:["Renal tubular epithelium","Bladder urothelial umbrella cells (uroplakin)","Prostatic ductal epithelium","Vaginal squamous epithelium"],a:1,e:"FimH binds uroplakin on bladder umbrella cells."},
+  {bank:8,q:"RELAPSE is best defined as:",o:["A different organism isolated 4 weeks after therapy","The same organism recurring within 2 weeks of completing therapy","Any UTI occurring 6 months after treatment","A new organism isolated within 48 hours of admission"],a:1,e:"Same organism ≤2 weeks after therapy."},
+  {bank:9,q:"Recurrent UTI is defined as:",o:["≥1 episode per year","≥2 episodes in 6 months or ≥3 in 12 months","≥5 episodes in 2 years","Any episode after catheter removal"],a:1,e:"≥2 in 6 months or ≥3 in 12 months."},
+  {bank:10,q:"The most common route of urinary tract infection is:",o:["Haematogenous","Lymphatic","Ascending","Direct extension from a bowel fistula"],a:2,e:"Ascending route is dominant."},
+  {bank:11,q:"A renal CORTICAL abscess arising by haematogenous spread is most often caused by:",o:["E. coli","Staphylococcus aureus","Proteus mirabilis","Candida albicans"],a:1,e:"S. aureus."},
+  {bank:12,q:"Tamm–Horsfall protein (uromodulin) is:",o:["A bacterial virulence factor","A urinary glycoprotein that inhibits bacterial adherence","An enzyme that alkalinises urine","A marker of glomerular injury"],a:1,e:"Uromodulin inhibits adherence."},
+  {bank:13,q:"The approximate daily risk of acquiring bacteriuria with an indwelling urethral catheter is:",o:["<0.1% per day","3–8% per day","25% per day","50% per day"],a:1,e:"3–8% per day."},
+  {bank:14,q:"Pyuria is defined as:",o:["≥10 WBC/mm³ in uncentrifuged urine","≥100 RBC/mm³","≥10⁵ CFU/mL","Protein >300 mg/L"],a:0,e:"≥10 WBC/mm³."},
+  {bank:15,q:"Which of the following uropathogens is GRAM-POSITIVE?",o:["Klebsiella pneumoniae","Pseudomonas aeruginosa","Enterococcus faecalis","Proteus mirabilis"],a:2,e:"Enterococcus is Gram-positive."},
+  {bank:16,q:"Extended-spectrum beta-lactamases (ESBL) hydrolyse:",o:["Carbapenems","Extended-spectrum cephalosporins such as cefotaxime","Nitrofurantoin","Aminoglycosides"],a:1,e:"ESBL hydrolyse cephalosporins, not carbapenems."},
+  {bank:17,q:"Biofilm formation on a urinary catheter:",o:["Increases bacterial susceptibility","Protects bacteria from antibiotics and host defences","Prevents bacteriuria","Consists exclusively of host proteins"],a:1,e:"Biofilm protects bacteria."},
+  {bank:18,q:"The main physiological change predisposing pregnant women to pyelonephritis is:",o:["Increased bladder capacity","Progesterone-induced ureteric relaxation + compression → stasis","Decreased urinary glucose excretion","Increased urine osmolality"],a:1,e:"Stasis from progesterone + compression."},
+  {bank:19,q:"The most common predisposing factor for complicated UTI in elderly men is:",o:["Benign prostatic hyperplasia with bladder outlet obstruction","Category III CPPS","Varicocele","Hydrocele"],a:0,e:"BPH with obstruction."},
+  {bank:20,q:"A urine dipstick NITRITE test may be falsely negative with:",o:["E. coli","Enterococcus faecalis","Klebsiella pneumoniae","Proteus mirabilis"],a:1,e:"Enterococci do not reduce nitrates."}
 ];
 
+const M2_QUESTIONS = [
+  {bank:21,q:"Which finding makes acute cystitis LESS likely and points toward pyelonephritis?",o:["Suprapubic pain","Dysuria","Fever and flank pain","Frequency"],a:2,e:"Fever and flank pain are genre markers for upper UTI.",l:"#cystitis"},
+  {bank:22,q:"Why are nitrofurantoin and fosfomycin unsuitable for pyelonephritis?",o:["They cause nephrotoxicity","They concentrate in urine and do not achieve renal tissue levels","They only cover Pseudomonas","They are ineffective against E. coli"],a:1,e:"Bladder drugs concentrate in urine; they do not treat kidney tissue.",l:"#cystitis"},
+  {bank:23,q:"First-line therapy for uncomplicated acute cystitis includes:",o:["Nitrofurantoin 100 mg BID × 5 days or Fosfomycin 3 g single dose","Ciprofloxacin 500 mg BID × 7 days","Meropenem IV","Gentamicin IM"],a:0,e:"Nitrofurantoin or fosfomycin are first-line bladder drugs.",l:"#cystitis"},
+  {bank:24,q:"Asymptomatic bacteriuria should be treated ONLY in which situation?",o:["Elderly catheterised patients","All diabetics","Pregnancy and before mucosa-breaching urological procedures","Spinal cord injury"],a:2,e:"Treat ASB only in pregnancy and pre-procedure.",l:"#cystitis"},
+  {bank:25,q:"Which recurrent UTI preventive measure has the best evidence in postmenopausal women?",o:["Cranberry juice","D-mannose","Long-term fluoroquinolones","Vaginal oestrogen"],a:3,e:"Vaginal oestrogen is one of the best-evidenced preventive measures.",l:"#cystitis"},
+  {bank:26,q:"Which organism causes a nitrite-negative dipstick in cystitis?",o:["Klebsiella pneumoniae","Enterococcus faecalis","Proteus mirabilis","E. coli"],a:1,e:"Enterococcus does not reduce nitrates.",l:"#cystitis"},
+  {bank:27,q:"Gonococcal urethritis is characterised by:",o:["Abrupt onset with profuse purulent discharge","Scanty mucoid discharge weeks later","Painless swelling of the testis","Sterile pyuria only"],a:0,e:"Gonococcal urethritis arrives like a storm — abrupt, profuse, purulent.",l:"#urethritis"},
+  {bank:28,q:"Non-gonococcal urethritis (NGU) typically presents with:",o:["Profuse purulent discharge in 2 days","Painless haematuria","Scanty mucoid discharge and insidious onset","Fever and rigors"],a:2,e:"NGU creeps in like fog — scanty, mucoid, 1–5 weeks.",l:"#urethritis"},
+  {bank:29,q:"Main pathogens of non-gonococcal urethritis include:",o:["E. coli, Proteus, Klebsiella","C. trachomatis, M. genitalium, T. vaginalis","S. aureus, S. saprophyticus","M. tuberculosis"],a:1,e:"NGU: Chlamydia, Mycoplasma genitalium, Trichomonas.",l:"#urethritis"},
+  {bank:30,q:"Reference standard for diagnosing urethritis is:",o:["Urine culture","Dipstick nitrite","Gram stain of urine","NAAT on first-void urine/swab"],a:3,e:"NAAT on first-void urine/swab is the reference standard.",l:"#urethritis"},
+  {bank:31,q:"Intracellular Gram-negative diplococci on urethral smear indicate:",o:["Chlamydia trachomatis","Neisseria gonorrhoeae","Mycoplasma genitalium","Trichomonas vaginalis"],a:1,e:"Intracellular Gram-negative diplococci = gonococcus.",l:"#urethritis"},
+  {bank:32,q:"Recommended antimicrobial cover for gonococcal urethritis includes:",o:["Oral amoxicillin alone","Nitrofurantoin × 5 days","Injectable 3rd-gen cephalosporin + anti-chlamydial cover (doxycycline)","Fosfomycin single dose"],a:2,e:"3rd-gen cephalosporin + doxycycline unless chlamydia excluded.",l:"#urethritis"},
+  {bank:33,q:"Which is NOT a complication of untreated urethritis?",o:["Epididymitis","Stricture","Reactive arthritis","Nephrolithiasis"],a:3,e:"Complications include epididymitis, stricture, prostatitis, reactive arthritis, PID — not stones.",l:"#urethritis"},
+  {bank:34,q:"In syndromic management of urethritis, what is essential besides treating the patient?",o:["Partner notification and treatment","Repeat culture every week","Prostate massage","IV steroids"],a:0,e:"Treat the partner, screen for HIV/syphilis, counsel on condoms.",l:"#urethritis"},
+  {bank:35,q:"Fluoroquinolones are generally AVOIDED in uncomplicated cystitis because:",o:["They are ineffective against E. coli","They cause renal failure","Collateral damage / resistance concerns; they are reserved","They cause haemolysis"],a:2,e:"Reserve fluoroquinolones; avoid for uncomplicated cystitis.",l:"#cystitis"}
+];
+
+const M3_QUESTIONS = [
+  {bank:36,q:"Classic triad of acute pyelonephritis:",o:["Dysuria, frequency, urgency","Fever >38°C, flank pain, CVA tenderness","Haematuria, proteinuria, oedema","Discharge, dysuria, testicular pain"],a:1,e:"Fever + flank pain + CVA tenderness.",l:"#pyelonephritis"},
+  {bank:37,q:"The GOLDEN RULE in obstructed infected kidney is:",o:["Urgent decompression (stent/PCN) + antibiotics","Prolonged oral antibiotics alone","Observe for 48 hours","Immediate nephrectomy in all cases"],a:0,e:"Obstruction + infection = urological emergency; decompress first.",l:"#pyelonephritis"},
+  {bank:38,q:"Preferred first-line imaging in acute pyelonephritis is:",o:["MRI","Plain X-ray","Ultrasound to exclude obstruction/hydronephrosis","Bone scan"],a:2,e:"Ultrasound first to rule out obstruction/hydronephrosis.",l:"#pyelonephritis"},
+  {bank:39,q:"Total antibiotic duration for acute pyelonephritis is usually:",o:["3 days","7–14 days","4–6 weeks","6 months"],a:1,e:"7–14 days (longer in males/bacteraemia).",l:"#pyelonephritis"},
+  {bank:40,q:"Chronic pyelonephritis classically produces:",o:["Diffuse glomerulosclerosis","Renal cysts bilaterally","Hydronephrosis without scars","Polar cortical scars and blunted deformed calyces"],a:3,e:"Reflux/obstruction → polar scars, blunted calyces, HTN, CKD.",l:"#pyelonephritis"},
+  {bank:41,q:"A renal CORTICAL abscess usually arises haematogenously from:",o:["E. coli","Staphylococcus aureus","Proteus mirabilis","Klebsiella"],a:1,e:"Cortical abscess: haematogenous S. aureus.",l:"#complications"},
+  {bank:42,q:"Which feature suggests a perinephric abscess?",o:["Dysuria only","Profuse urethral discharge","Fever >4–5 days despite correct antibiotics, flank mass, psoas irritation","Sterile pyuria"],a:2,e:"Lingering fever, flank mass, psoas sign, scoliosis.",l:"#complications"},
+  {bank:43,q:"Emphysematous pyelonephritis is most strongly associated with:",o:["Poorly controlled diabetes mellitus (>90%)","Pregnancy","Sickle cell disease","Analgesic abuse"],a:0,e:">90% in poorly controlled diabetics; gas-forming necrosis.",l:"#complications"},
+  {bank:44,q:"Xanthogranulomatous pyelonephritis (XGP) is associated with:",o:["Acute cystitis","Chronic obstruction, staghorn calculus, lipid-laden macrophages (\"bear-paw\" sign)","Haematogenous S. aureus","Pregnancy"],a:1,e:"XGP: obstructed stone kidney, bear-paw CT, mimics cancer → nephrectomy.",l:"#complications"},
+  {bank:45,q:"Which condition is a known cause of papillary necrosis?",o:["Vitamin C excess","Nitrofurantoin use","Catheterisation","Diabetes, analgesic abuse, obstruction, sickle cell disease"],a:3,e:"Papillary necrosis: DM, analgesics, obstruction, sickle cell.",l:"#complications"},
+  {bank:46,q:"qSOFA criteria include all EXCEPT:",o:["RR ≥22","Altered mentation","Temperature >38°C","SBP ≤100 mmHg"],a:2,e:"qSOFA: RR≥22, altered mentation, SBP≤100. Fever is not part of qSOFA.",l:"#complications"},
+  {bank:47,q:"Fournier gangrene requires:",o:["Immediate radical surgical debridement","Oral antibiotics and outpatient review","Ultrasound observation","Foley catheterisation"],a:0,e:"Pain out of proportion + crepitus → immediate radical debridement.",l:"#complications"},
+  {bank:48,q:"Absolute indication for immediate decompression in upper UTI:",o:["Simple cystitis","Solitary or transplant kidney with obstruction","Mild flank pain without fever","Asymptomatic bacteriuria"],a:1,e:"Solitary/transplant kidney obstruction, bilateral obstruction, sepsis.",l:"#pyelonephritis"},
+  {bank:49,q:"If no response to ceftriaxone within 48h in South Asia, suspect:",o:["Viral infection","Fungal infection","ESBL-producing organism → escalate to carbapenem","Mycoplasma"],a:2,e:"High ESBL prevalence; escalate to carbapenem while awaiting culture.",l:"#pyelonephritis"},
+  {bank:50,q:"Which antibiotic class is avoided in pregnancy for pyelonephritis?",o:["Cephalosporins","Fluoroquinolones","Penicillins","Aztreonam"],a:1,e:"Avoid FQs, tetracyclines; use ceftriaxone or aztreonam.",l:"#pyelonephritis"},
+  {bank:51,q:"A <3 cm renal/perinephric abscess may be managed with:",o:["Immediate nephrectomy","No treatment","Radiotherapy","Antibiotics and observation; larger needs drainage"],a:3,e:"<3 cm may resolve with antibiotics; larger needs drainage.",l:"#complications"}
+];
+
+const M4_QUESTIONS = [
+  {bank:52,q:"NIH Category I acute bacterial prostatitis is characterized by:",o:["Systemic illness and exquisitely tender, boggy prostate","Pain ≥3 months without infection","Incidental finding on biopsy","Recurrent UTI with symptom-free intervals"],a:0,e:"Cat I: systemically ill, tender warm boggy prostate.",l:"#prostatitis"},
+  {bank:53,q:"Why should vigorous prostatic massage be avoided in acute prostatitis?",o:["It causes incontinence","It is painful","Risk of bacteraemia/sepsis","It causes erectile dysfunction"],a:2,e:"Vigorous DRE can shower bacteria into blood.",l:"#prostatitis"},
+  {bank:54,q:"Preferred drainage in acute bacterial prostatitis with urinary retention:",o:["Forceful urethral catheter","Suprapubic catheterisation","Bilateral nephrostomy","Ureteric stent"],a:1,e:"Suprapubic catheter preferred over urethral in acute phase.",l:"#prostatitis"},
+  {bank:55,q:"NIH Category II chronic bacterial prostatitis typically causes:",o:["Acute urinary retention","Fever and rigors","Painless haematuria","Recurrent UTI with the same organism"],a:3,e:"Cat II: relapsing UTI same organism; needs 4–6 weeks therapy.",l:"#prostatitis"},
+  {bank:56,q:"Duration of therapy for chronic bacterial prostatitis:",o:["3 days","4–6 weeks with a prostate-penetrating agent","10 days","6 months"],a:1,e:"Prolonged 4–6 weeks; prostatic calculi may act as nidus.",l:"#prostatitis"},
+  {bank:57,q:"Approximately what proportion of \"chronic prostatitis\" is non-bacterial CP/CPPS (Category III)?",o:["10%","50%","~90%","<5%"],a:2,e:"~90% is CP/CPPS, not infection; repeated antibiotics not justified.",l:"#prostatitis"},
+  {bank:58,q:"Key physiotherapy approach in CP/CPPS is:",o:["Pelvic floor relaxation physiotherapy (not Kegels)","Aggressive Kegel strengthening","Bed rest for 6 weeks","Long-term antibiotics"],a:0,e:"Pelvic floor is already too tight — relaxation, not Kegels.",l:"#prostatitis"},
+  {bank:59,q:"Peak age for testicular torsion is:",o:["<1 year","12–18 years","30–40 years","Over 60"],a:1,e:"Peak 12–18 years.",l:"#epididymitis"},
+  {bank:60,q:"Finding in testicular torsion:",o:["Gradual swelling over weeks","Increased Doppler flow","High-riding transversely lying testis, absent cremasteric reflex","Fever >39°C with pyuria"],a:2,e:"Sudden severe pain, high-riding transverse testis, absent cremasteric reflex.",l:"#epididymitis"},
+  {bank:61,q:"Management when testicular torsion is clinically suspected:",o:["Immediate surgical exploration; do not delay for Doppler","Book ultrasound tomorrow","Oral antibiotics and review in a week","Scrotal support and analgesia"],a:0,e:"Torsion until proven otherwise — explore immediately.",l:"#epididymitis"},
+  {bank:62,q:"Time window for >90% salvage in testicular torsion:",o:["Within 24 hours","Within 12 hours","Within 48 hours","Within 6 hours"],a:3,e:"Salvage >90% within 6 hours; falls off a cliff after.",l:"#epididymitis"},
+  {bank:63,q:"Epididymitis in a sexually active man <35 years is usually caused by:",o:["Pseudomonas","C. trachomatis or N. gonorrhoeae","M. tuberculosis","Candida"],a:1,e:"<35 sexually active: Chlamydia/gonorrhoea.",l:"#epididymitis"},
+  {bank:64,q:"Epididymitis in a man >35 years with BPH/instrumentation is usually caused by:",o:["S. aureus","N. gonorrhoeae","Enteric coliforms (E. coli, etc.)","Schistosoma"],a:2,e:">35 / BPH / instrumentation: enteric coliforms.",l:"#epididymitis"},
+  {bank:65,q:"Colour Doppler ultrasound in epididymitis typically shows:",o:["Increased blood flow","Absent blood flow","Twisted cord","Gas in scrotum"],a:0,e:"Epididymitis: increased flow; torsion: absent flow.",l:"#epididymitis"},
+  {bank:66,q:"Mumps orchitis typically:",o:["Occurs before puberty only","Follows parotitis in post-pubertal males and may cause atrophy/subfertility","Requires immediate orchidectomy","Presents with gas in scrotum"],a:1,e:"Post-pubertal mumps orchitis; supportive; atrophy/subfertility.",l:"#epididymitis"}
+];
+
+const M5_QUESTIONS = [
+  {bank:67,q:"In South Asia, sterile pyuria with acidic urine should first prompt evaluation for:",o:["Chlamydia","Stones only","Bladder cancer only","Genitourinary tuberculosis"],a:3,e:"Sterile pyuria in South Asia = TB until proven otherwise.",l:"#tb"},
+  {bank:68,q:"Diagnosis of GU TB requires:",o:["Single random urine culture","Three consecutive early-morning urine specimens for AFB smear, culture, and NAAT/Xpert","Blood PCR only","CT alone"],a:1,e:"3 early-morning full-voided urine specimens.",l:"#tb"},
+  {bank:69,q:"Classic IVU/CT urography sign of GU TB:",o:["Bear-paw sign","Staghorn stone","Moth-eaten calyces, phantom calyx, pipe-stem ureter, putty kidney","Hydronephrosis with normal calyces"],a:2,e:"Moth-eaten calyces, strictures, pipe-stem ureter, autonephrectomy.",l:"#tb"},
+  {bank:70,q:"Untreated asymptomatic bacteriuria in pregnancy progresses to pyelonephritis in up to:",o:["5%","30%","80%","100%"],a:1,e:"Up to 30% progress to pyelonephritis.",l:"#special"},
+  {bank:71,q:"Management of pyelonephritis in pregnancy:",o:["Admit and IV antibiotics; avoid fluoroquinolones/tetracyclines","Outpatient oral nitrofurantoin","Observation only","Fosfomycin single dose"],a:0,e:"Admit + IV therapy; avoid FQs/tetracyclines.",l:"#special"},
+  {bank:72,q:"Asymptomatic catheter-associated bacteriuria should be:",o:["Treated with carbapenems","Treated with antifungals","Not treated; remove catheter ASAP","Irrigated daily with antibiotics"],a:2,e:"Do not treat asymptomatic catheter bacteriuria.",l:"#special"},
+  {bank:73,q:"If a catheterised patient is symptomatic and catheter has been in place long:",o:["Culture the old catheter","Replace catheter first, then culture from the new one","Give oral antibiotics without culture","Wait 48 hours"],a:1,e:"Replace catheter, then culture from the new one.",l:"#special"},
+  {bank:74,q:"Any febrile UTI in a male requires:",o:["3-day course of nitrofurantoin","No culture needed","Outpatient review in 1 week only","Investigation for obstruction/BPH/stones and treatment ≥14 days"],a:3,e:"Febrile UTI in male = complicated → investigate + ≥14 days.",l:"#special"},
+  {bank:75,q:"In elderly patients, confusion/falls alone:",o:["Do not automatically diagnose UTI; do not treat ASB or odour alone","Always start antibiotics immediately","Always diagnose cystitis","Require nephrostomy"],a:0,e:"Atypical presentation; do not treat ASB or malodorous urine alone.",l:"#special"},
+  {bank:76,q:"Febrile UTI in a child warrants:",o:["No imaging","Only oral antibiotics","Ultrasound and consideration of VUR; DMSA for scarring","Immediate nephrectomy"],a:2,e:"Children: US ± VUR workup; DMSA for scarring.",l:"#special"},
+  {bank:77,q:"Which is a RED FLAG requiring immediate escalation?",o:["Mild dysuria without fever","Obstructed infected kidney / Fournier / acute torsion / urosepsis","Asymptomatic bacteriuria","Positive urine culture without symptoms"],a:1,e:"Red flags: urosepsis, obstructed kidney, gas, Fournier, torsion, pregnancy with fever.",l:"#diagnosis"},
+  {bank:78,q:"Duration of therapy for uncomplicated cystitis:",o:["3–5 days","7–14 days","2–4 weeks","4–6 weeks"],a:0,e:"Uncomplicated cystitis: 3–5 days.",l:"#treatment"},
+  {bank:79,q:"Duration of therapy for acute bacterial prostatitis:",o:["3 days","7 days","2–4 weeks","6 months"],a:2,e:"Acute bacterial prostatitis: 2–4 weeks.",l:"#treatment"},
+  {bank:80,q:"Best-evidenced preventive measure in postmenopausal women:",o:["Cranberry juice","Vaginal oestrogen","D-mannose","Long-term ciprofloxacin"],a:1,e:"Vaginal oestrogen is well evidenced.",l:"#prevention"},
+  {bank:81,q:"Methenamine hippurate is used as:",o:["First-line antibiotic for pyelonephritis","IV therapy for sepsis","Treatment for TB","Non-antibiotic prophylaxis for recurrent UTI"],a:3,e:"Methenamine is non-antibiotic prophylaxis.",l:"#prevention"}
+];
+
+function getBank(moduleNum) {
+  if (moduleNum === 1) return M1_QUESTIONS;
+  if (moduleNum === 2) return M2_QUESTIONS;
+  if (moduleNum === 3) return M3_QUESTIONS;
+  if (moduleNum === 4) return M4_QUESTIONS;
+  return M5_QUESTIONS;
+}
+
 let currentMode = 'practice';
+let currentModule = 1;
 let examQuestions = [];
 let userAnswers = {};
 let timerInterval = null;
@@ -642,12 +737,18 @@ function shuffleArray(arr) {
   return arr;
 }
 
-function openTest(evt, mode) {
+function openTest(evt, mode, moduleNum) {
   if (evt) evt.preventDefault();
-   
+  moduleNum = moduleNum || 1;
   currentMode = mode;
+  currentModule = moduleNum;
   userAnswers = {};
   submitted = false;
+
+  if (mode === 'exam' && localStorage.getItem('guExamDone_m' + moduleNum) === '1') {
+    alert('Exam already completed in this browser. Contact your teacher.');
+    return;
+  }
 
   clearInterval(timerInterval);
   timerInterval = null;
@@ -661,9 +762,11 @@ function openTest(evt, mode) {
   ybtn.disabled = false;
   ybtn.textContent = 'Send result to teacher';
 
+  const bank = getBank(moduleNum);
+
   if (mode === 'exam') {
-    examQuestions = shuffleArray([...M1_QUESTIONS]).slice(0, 10);
-    document.getElementById('test-title').textContent = 'Exam Mode — 10 Random Questions';
+    examQuestions = shuffleArray([...bank]).slice(0, 10);
+    document.getElementById('test-title').textContent = 'Exam Mode M' + moduleNum + ' — 10 Random Questions';
     document.getElementById('test-timer').style.display = 'block';
     timeLeft = 900;
     updateTimer();
@@ -673,8 +776,8 @@ function openTest(evt, mode) {
       if (timeLeft <= 0) submitTest();
     }, 1000);
   } else {
-    examQuestions = [...M1_QUESTIONS];
-    document.getElementById('test-title').textContent = 'Practice Test 1 — Foundations';
+    examQuestions = [...bank];
+    document.getElementById('test-title').textContent = 'Practice Test ' + moduleNum;
     document.getElementById('test-timer').style.display = 'none';
   }
 
@@ -695,7 +798,7 @@ function renderQuestions() {
       <p style="font-weight:700;margin:0 0 12px;font-size:16px">${idx + 1}. ${q.q}</p>`;
     q.o.forEach((opt, oi) => {
       const checked = userAnswers[idx] === oi ? 'checked' : '';
-      html += `<label style="display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:8px;margin-bottom:6px;cursor:pointer;background:#f6f7fa;transition:background 0.2s">
+      html += `<label style="display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:8px;margin-bottom:6px;cursor:pointer;background:#f6f7fa;">
         <input type="radio" name="q${idx}" value="${oi}" ${checked}
                onchange="userAnswers[${idx}]=${oi};"
                style="margin-top:4px"><span>${opt}</span></label>`;
@@ -722,14 +825,13 @@ function submitTest() {
   const pct = total ? Math.round(score / total * 100) : 0;
 
   if (currentMode === 'exam') {
-    // Экзамен: студент НЕ видит ответы, правильные варианты и пояснения
+    localStorage.setItem('guExamDone_m' + currentModule, '1');
     const html = `<div style="padding:24px;border-radius:10px;background:#f0faf7;border:1px solid #0e7c66;text-align:center">
       <div style="font-size:22px;font-weight:800;margin-bottom:8px">Exam submitted</div>
       <div style="color:#5b6472">Answers are hidden. Enter your name below and send the result to your teacher.</div>
     </div>`;
     document.getElementById('test-content').innerHTML = html;
   } else {
-    // Практический тест: полный разбор, как раньше
     let html = `<div style="padding:16px;border-radius:10px;background:#f0faf7;border:1px solid #0e7c66;margin-bottom:20px">
       <div style="font-size:22px;font-weight:800">Score: ${score} / ${total}</div>
       <div style="color:#5b6472">${pct}%</div>
@@ -764,7 +866,7 @@ function submitTest() {
     document.getElementById('send-block').style.display = 'block';
   }
 }
-  
+
 function sendToYandex() {
   const nameInput = document.getElementById('student-name-input');
   const statusEl = document.getElementById('send-status');
@@ -778,22 +880,21 @@ function sendToYandex() {
 
   const details = examQuestions.map((q, idx) => {
     const chosen = userAnswers[idx];
-    const bankNo = M1_QUESTIONS.indexOf(q) + 1;
     const chosenText = chosen === undefined
       ? '—'
       : `${String.fromCharCode(65 + chosen)}. ${q.o[chosen]}`;
     const stem = q.q.length > 55 ? q.q.substring(0, 55) + '…' : q.q;
-    return `Q${idx + 1} [bank #${bankNo}] ${stem} → chosen: ${chosenText}`;
+    return `Q${idx + 1} [bank #${q.bank}] ${stem} → chosen: ${chosenText}`;
   }).join('\n');
 
   const payload = {
     name: nameInput.value.trim(),
+    module: 'Module ' + currentModule,
     score: `${lastScore}/${lastTotal}`,
     details: details
   };
 
-  // ВСТАВЬТЕ СЮДА ВАШУ ССЫЛКУ ИЗ GOOGLE (которая заканчивается на /exec)
-  const GAS_URL = 'https://script.google.com/macros/s/AKfycby8zRogEBcrn3QtKZQ7oPfhzwm_LVVOM3XC8g9XHFwN6dePXA_2pU_moqWfqgqczsyy/exec';
+  const GAS_URL = 'ВСТАВЬТЕ_СЮДА_ССЫЛКУ_ИЗ_GOOGLE';
 
   btn.disabled = true;
   btn.textContent = 'Sending...';
@@ -815,6 +916,7 @@ function sendToYandex() {
     btn.textContent = 'Retry';
   });
 }
+
 function closeTest() {
   clearInterval(timerInterval);
   timerInterval = null;
