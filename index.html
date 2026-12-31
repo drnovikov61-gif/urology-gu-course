@@ -763,14 +763,14 @@ function sendToYandex() {
     return;
   }
 
-  // Компактная строка ответов: "1A 2B* 3C ..." ( * = неверно, - = нет ответа )
-  const compact = examQuestions.map((q, idx) => {
+  // Подробный разбор по каждому вопросу
+  const details = examQuestions.map((q, idx) => {
     const chosen = userAnswers[idx];
-    const letter = chosen === undefined ? '-' : String.fromCharCode(65 + chosen);
-    return `${idx + 1}${letter}${chosen === q.a ? '' : '*'}`;
-  }).join(' ');
-
-  const details = `Score ${lastScore}/${lastTotal}. Answers ( * = wrong, - = no answer ): ${compact}`;
+    const isCorrect = chosen === q.a;
+    const ans = chosen === undefined ? 'None' : q.o[chosen];
+    const correct = q.o[q.a];
+    return `${isCorrect ? '✅' : '❌'} Q${idx + 1}: ${q.q.substring(0, 60)}... | Ans: ${ans} | Correct: ${correct}`;
+  }).join('\n\n');
 
   const FORM_ID = '6b360fd190290206cf6b3302';
   const FIELD_NAME = 'answer_short_text_9008997960056130';
@@ -785,7 +785,7 @@ function sendToYandex() {
 
   const url = `https://forms.yandex.ru/u/${FORM_ID}/?${params.toString()}`;
 
-  if (url.length > 1800) {
+  if (url.length > 7000) {
     statusEl.textContent = '⚠️ URL too long — reduce number of questions or shorten fields.';
     statusEl.style.color = '#d64545';
     return;
@@ -797,7 +797,6 @@ function sendToYandex() {
   btn.disabled = true;
   btn.textContent = 'Opened';
 }
-
 function closeTest() {
   clearInterval(timerInterval);
   timerInterval = null;
