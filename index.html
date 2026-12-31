@@ -775,14 +775,17 @@ function sendToYandex() {
     return;
   }
 
-  // Подробный разбор по каждому вопросу
+  // Только выбранные студентом ответы и номер вопроса в банке.
+  // Правильные ответы и пометки верно/неверно НЕ передаются.
   const details = examQuestions.map((q, idx) => {
     const chosen = userAnswers[idx];
-    const isCorrect = chosen === q.a;
-    const ans = chosen === undefined ? 'None' : q.o[chosen];
-    const correct = q.o[q.a];
-    return `${isCorrect ? '✅' : '❌'} Q${idx + 1}: ${q.q.substring(0, 60)}... | Ans: ${ans} | Correct: ${correct}`;
-  }).join('\n\n');
+    const bankNo = M1_QUESTIONS.indexOf(q) + 1;
+    const chosenText = chosen === undefined
+      ? '—'
+      : `${String.fromCharCode(65 + chosen)}. ${q.o[chosen]}`;
+    const stem = q.q.length > 55 ? q.q.substring(0, 55) + '…' : q.q;
+    return `Q${idx + 1} [bank #${bankNo}] ${stem} → chosen: ${chosenText}`;
+  }).join('\n');
 
   const FORM_ID = '6b360fd190290206cf6b3302';
   const FIELD_NAME = 'answer_short_text_9008997960056130';
