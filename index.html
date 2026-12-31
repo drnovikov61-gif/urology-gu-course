@@ -780,8 +780,6 @@ function sendToYandex() {
     return;
   }
 
-  // Только выбранные студентом ответы и номер вопроса в банке.
-  // Правильные ответы и пометки верно/неверно НЕ передаются.
   const details = examQuestions.map((q, idx) => {
     const chosen = userAnswers[idx];
     const bankNo = M1_QUESTIONS.indexOf(q) + 1;
@@ -792,30 +790,34 @@ function sendToYandex() {
     return `Q${idx + 1} [bank #${bankNo}] ${stem} → chosen: ${chosenText}`;
   }).join('\n');
 
-  const FORM_ID = '6b360fd190290206cf6b3302';
-  const FIELD_NAME = 'answer_short_text_9008997960056130';
-  const FIELD_SCORE = 'answer_short_text_9008997960081260';
-  const FIELD_DETAILS = 'answer_short_text_9008997960098464';
+  const payload = {
+    name: nameInput.value.trim(),
+    score: `${lastScore}/${lastTotal}`,
+    details: details
+  };
 
-  const params = new URLSearchParams({
-    [FIELD_NAME]: nameInput.value.trim(),
-    [FIELD_SCORE]: `${lastScore}/${lastTotal}`,
-    [FIELD_DETAILS]: details
-  });
+  // ВСТАВЬТЕ СЮДА ВАШУ ССЫЛКУ ИЗ GOOGLE (которая заканчивается на /exec)
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbzGdMeLwsR21sI75gtnDADzExl5SpxuSnysMqPaf18pHdnQaSjZ0jKnyF31TXG94AfyuA/exec';
 
-  const url = `https://forms.yandex.ru/u/${FORM_ID}/?${params.toString()}`;
-
-  if (url.length > 7000) {
-    statusEl.textContent = '⚠️ URL too long — reduce number of questions or shorten fields.';
-    statusEl.style.color = '#d64545';
-    return;
-  }
-
-  window.open(url, '_blank');
-  statusEl.textContent = '✅ Form opened in a new tab. Click "Submit" there.';
-  statusEl.style.color = '#0e7c66';
   btn.disabled = true;
-  btn.textContent = 'Opened';
+  btn.textContent = 'Sending...';
+  statusEl.textContent = '';
+
+  fetch(GAS_URL, {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    statusEl.textContent = '✅ Result sent to teacher!';
+    statusEl.style.color = '#0e7c66';
+    btn.textContent = 'Sent';
+  })
+  .catch(() => {
+    statusEl.textContent = '❌ Error sending. Please try again.';
+    statusEl.style.color = '#d64545';
+    btn.disabled = false;
+    btn.textContent = 'Retry';
+  });
 }
 function closeTest() {
   clearInterval(timerInterval);
