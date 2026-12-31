@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GU Inflammatory Infections — Urology Mini-Course</title>
+<style>
+:root{--ink:#1c2333;--mut:#5b6472;--bg:#f6f7fa;--line:#e3e7ee;--amber:#fff6e0;--amberb:#f0d9a0;--blue:#eef5ff;--blueb:#2f6fed;--red:#fdecec;--redb:#d64545;--acc:#0e7c66;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+
+/* === TOPBAR === */
+.topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line);height:53px;display:flex;align-items:center}
+.wrap{max-width:1120px;margin:auto;display:flex;align-items:center;gap:12px;padding:0 16px;width:100%}
+.brand{font-weight:800;font-size:16px}.brand small{display:block;font-weight:500;color:var(--mut);font-size:12px;line-height:1.2}
+.printbtn{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+
+/* === MOBILE CHIPS === */
+.chips{
+  display:none!important;position:sticky!important;top:53px!important;z-index:99!important;
+  background:rgba(255,255,255,0.98)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;
+  border-bottom:1px solid var(--line)!important;overflow-x:auto!important;white-space:nowrap!important;
+  padding:10px 12px!important;margin:0!important;width:100%!important;-webkit-overflow-scrolling:touch!important;
+}
+.chips::-webkit-scrollbar{display:none!important}
+.chips{-ms-overflow-style:none!important;scrollbar-width:none!important}
+.chips a{display:inline-block!important;padding:8px 16px!important;border:1px solid var(--line)!important;border-radius:999px!important;font-size:14px!important;color:var(--ink)!important;text-decoration:none!important;margin-right:8px!important;background:#fff!important;transition:all .2s ease!important}
+.chips a:hover,.chips a:active{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+
+/* === LAYOUT & CONTENT === */
+.layout{max-width:1120px;margin:auto;display:grid;grid-template-columns:230px 1fr;gap:32px;padding:24px 16px}
+aside.map{position:sticky;top:70px;align-self:start;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.map .mod{font-weight:700;margin-top:10px;color:var(--ink)}.map .mod:first-child{margin-top:0}
+.map a{display:block;padding:3px 8px;color:var(--mut);text-decoration:none;border-left:2px solid transparent;border-radius:4px}
+.map a:hover{color:var(--acc);background:#f0faf7}
+main{min-width:0}
+
+.mhead{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;padding:16px 20px;margin:0 0 8px}
+.mhead .num{letter-spacing:.14em;font-size:12px;color:var(--acc);font-weight:800}
+.mhead h2{margin:4px 0 2px;font-size:26px}.mhead p{margin:0;color:var(--mut);font-size:14px}
+section{scroll-margin-top:120px;margin:26px 0}
+
+h3.sec{font-size:20px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.hook{background:var(--amber);border:1px solid var(--amberb);border-radius:10px;padding:14px 16px;margin:12px 0}
+.talk{background:var(--blue);border-left:4px solid var(--blueb);border-radius:0 10px 10px 0;padding:14px 18px;margin:12px 0}
+.talk p{margin:0 0 10px}.talk p:last-child{margin:0}
+.miss{background:var(--red);border-left:4px solid var(--redb);padding:10px 14px;border-radius:0 8px 8px 0;font-weight:600;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f0f3f8}tr:nth-child(even) td{background:#fafbfd}
+ul.ref,ol.ref{margin:10px 0;padding-left:22px}ul.ref li,ol.ref li{margin:4px 0}
+.refnote{background:#f0faf7;border:1px dashed var(--acc);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.testbtn{display:block;text-align:center;background:var(--acc);color:#fff;padding:14px;border-radius:10px;text-decoration:none;font-weight:700;margin:18px 0}
+.testbtn:hover{filter:brightness(1.1)}
+.testnote{text-align:center;color:var(--mut);font-size:13px;margin:-12px 0 18px}
+.navrow{display:flex;gap:10px;margin:26px 0 40px}
+.navrow a{flex:1;text-align:center;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;background:#fff;font-size:14px}
+.navrow a:hover{border-color:var(--acc);color:var(--acc)}
+
+/* === RESPONSIVE === */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding-top:0}
+  aside.map{display:none}
+  .chips{display:block!important}
+  section{scroll-margin-top:130px}
+  .brand small{display:none}
+}
+
+/* === PRINT: оглавление видно в PDF === */
+@media print{
+  .topbar,.chips,.testbtn,.navrow,.printbtn{display:none!important}
+  #test-overlay{display:none!important}
+  body{background:#fff}
+  .hook,.talk,.miss{background:#fff;border:1px solid #bbb}
+  .layout{display:block!important;padding:0!important}
+  aside.map{
+    display:block!important;
+    position:static!important;
+    break-after:page;
+    page-break-after:always;
+    border:1px solid #bbb;
+    margin:0 0 16px;
+    padding:12px 16px;
+    font-size:13px;
+  }
+  main{min-width:0}
+}
+</style>
+</head>
+<body id="top">
+
+<div class="topbar"><div class="wrap">
+<div class="brand">GU Inflammatory Infections<small>Urology Mini-Course · for medical students</small></div>
+<button class="printbtn" onclick="window.print()">🖨 Print / PDF</button>
+</div></div>
+
+<div class="chips">
+<a href="#top">Home</a><a href="#m1">M1 Foundations</a><a href="#m2">M2 Lower UTI</a><a href="#m3">M3 Upper UTI</a><a href="#m4">M4 Male Genital</a><a href="#m5">M5 TB &amp; Mgmt</a>
+</div>
+
+<div class="layout">
+<aside class="map">
+<div class="mod"><a href="#m1">Module 1 · Foundations</a></div>
+<a href="#definitions">§1 Key Concepts</a>
+<a href="#classification">§2 Classification</a>
+<a href="#etiology">§3 Etiology</a>
+<div class="mod"><a href="#m2">Module 2 · Lower UTI</a></div>
+<a href="#cystitis">§4 Cystitis</a>
+<a href="#urethritis">§5 Urethritis &amp; STI</a>
+<div class="mod"><a href="#m3">Module 3 · Upper UTI</a></div>
+<a href="#pyelonephritis">§6 Pyelonephritis</a>
+<a href="#complications">§7 Complications</a>
+<div class="mod"><a href="#m4">Module 4 · Male Genital</a></div>
+<a href="#prostatitis">§8 Prostatitis</a>
+<a href="#epididymitis">§9 Epididymitis</a>
+<div class="mod"><a href="#m5">Module 5 · TB &amp; Mgmt</a></div>
+<a href="#tb">§10 GU Tuberculosis</a>
+<a href="#special">§11 Special Groups</a>
+<a href="#diagnosis">§12 Algorithm</a>
+<a href="#treatment">§13 Treatment</a>
+<a href="#prevention">§14 Prevention</a>
+<a href="#summary">Key Points</a>
+<a href="#references">References</a>
+</aside>
+
+<main>
+
+<!-- ============ MODULE 1 ============ -->
+<div class="mhead" id="m1"><div class="num">MODULE 1</div><h2>Foundations</h2><p>Key Concepts · Classification · Etiology &amp; Pathogenesis</p></div>
+
+<section id="definitions">
+<h3 class="sec">§1. Key Concepts &amp; Definitions</h3>
+<div class="hook">🎯 A patient hands you a lab report: "10⁵ bacteria per mL." Is she ill? Trick question — you haven't met the patient yet. You've only met her urine. And urine, left alone, is quite happy to grow bacteria without asking anyone's permission.</div>
+<div class="talk">
+<p>Think of the urinary tract as an apartment. <b>Bacteriuria</b> means someone is standing in the hallway. Maybe a burglar, maybe the neighbour's cat — the mere presence proves nothing. <b>Infection</b> means the burglar is inside, breaking the furniture, and the alarm is ringing. That alarm is <b>pyuria</b> — white cells rushing in. But here's the trap students fall into every single exam: smoke is not always fire. White cells appear with stones, tumours, tuberculosis, even after a partially treated infection. So when you see pyuria with a <i>negative</i> routine culture — "sterile pyuria" — don't shrug and prescribe another antibiotic. In India and Pakistan, that combination should whisper one word in your ear: <b>tuberculosis</b>.</p>
+<p>And where did the famous 10⁵ number come from? Edward Kass, in the 1950s, needed a cut-off to separate real infection from contamination in his studies. It's a useful convention — not a law of nature. That's why a young woman with classic dysuria gets diagnosed at much lower counts. The number serves the patient, not the other way around.</p>
+<p>Same logic with "complicated". A normal urinary tract is good plumbing: short course, done. Add a stone, a catheter, a prostate, a pregnancy — and the same bacterium is suddenly playing the game on hard mode. Longer treatment, and fix the plumbing, or the burglar moves back in next week.</p>
+</div>
+<table>
+<tr><th>Term</th><th>Definition</th></tr>
+<tr><td>Bacteriuria</td><td>Bacteria in urine. Not synonymous with infection.</td></tr>
+<tr><td>Significant bacteriuria (Kass)</td><td>≥10⁵ CFU/mL clean-catch; lower thresholds if symptomatic (≥10³), catheter (≥10⁴), suprapubic aspirate (any).</td></tr>
+<tr><td>Pyuria</td><td>≥10 WBC/mm³ uncentrifuged. Inflammation, not necessarily infection.</td></tr>
+<tr><td>Sterile pyuria</td><td>Pyuria + negative culture → think TB, stones, tumour, chlamydia.</td></tr>
+<tr><td>UTI</td><td>Microbial invasion of urinary tract tissues with symptoms.</td></tr>
+<tr><td>Asymptomatic bacteriuria</td><td>Significant bacteriuria without symptoms. Usually not treated.</td></tr>
+</table>
+<ul class="ref">
+<li><b>Uncomplicated:</b> acute sporadic infection in a non-pregnant woman with a normal urinary tract and no comorbidity.</li>
+<li><b>Complicated:</b> everything else — all males, pregnancy, obstruction, stones, catheters, renal impairment, immunosuppression, diabetes, diversion, transplantation.</li>
+<li><b>Relapse:</b> same organism within 2 weeks of therapy → persistent focus (stone, prostate, abscess).</li>
+<li><b>Reinfection:</b> different organism, or same organism after a longer interval.</li>
+<li><b>Recurrent UTI:</b> ≥2 episodes in 6 months or ≥3 in 12 months.</li>
+</ul>
+<div class="miss">⚠️ DON'T MISS THIS: Bacteriuria ≠ infection. Pyuria ≠ infection. Treat the patient, not the laboratory report.</div>
+</section>
+
+<section id="classification">
+<h3 class="sec">§2. Classification of Genitourinary Infections</h3>
+<div class="hook">🎯 "Doctor, I have a UTI." Which part of the urinary tract? Bladder? Kidney? Prostate? Urethra? The answer changes everything — the drug, the duration, the urgency. A cystitis pill won't reach a kidney abscess, and a three-day course won't touch a prostate. Anatomy is destiny in urology.</div>
+<div class="talk">
+<p>Imagine the genitourinary system as a building with several floors. Ground floor: urethra and bladder — lower UTI territory. First floor: kidneys and ureters — upper UTI, where things get serious fast. Basement: prostate, epididymis, testes — the male genital organs, often forgotten until they scream. And then there's the whole-building fire: urosepsis, Fournier gangrene — emergencies that don't care about floor plans.</p>
+<p>We classify infections by where they live (anatomy), who caused them (aetiology), and how they got there (ascending, haematogenous, lymphatic). This lecture follows the anatomy: we'll walk floor by floor, from cystitis up to pyelonephritis, then down to the male genitalia, then into the special case of tuberculosis — the silent invader that loves South Asia.</p>
+<p>Keep this map in your head. Every time you meet a new infection, ask: which floor? which bug? which route? The answers tell you the treatment.</p>
+</div>
+<table>
+<tr><th>By anatomical level</th><th>Diseases</th></tr>
+<tr><td>Lower urinary tract</td><td>Urethritis, cystitis</td></tr>
+<tr><td>Upper urinary tract</td><td>Pyelonephritis, renal / perinephric abscess</td></tr>
+<tr><td>Male genital organs</td><td>Prostatitis, epididymitis, orchitis, seminal vesiculitis</td></tr>
+<tr><td>Combined / systemic</td><td>Urosepsis, Fournier gangrene</td></tr>
+</table>
+<ul class="ref">
+<li><b>Non-specific:</b> E. coli, Klebsiella, Proteus, Enterococcus, Pseudomonas, staphylococci.</li>
+<li><b>Specific:</b> M. tuberculosis, N. gonorrhoeae, C. trachomatis, M. genitalium, fungi, viruses, Schistosoma haematobium.</li>
+<li><b>By setting:</b> community-acquired vs healthcare-associated (catheters, instrumentation, surgery).</li>
+</ul>
+<div class="miss">⚠️ DON'T MISS THIS: the lecture walks this map in order — §4 → §14. Keep the map; all the details hang on it.</div>
+</section>
+
+<section id="etiology">
+<h3 class="sec">§3. Etiology &amp; Pathogenesis</h3>
+<div class="hook">🎯 Meet E. coli — the serial offender responsible for up to 95% of uncomplicated UTIs. It lives happily in your gut, then takes a wrong turn at the perineum and climbs the urethra like a burglar scaling a drainpipe. Why does it love the bladder so much? Because evolution gave it molecular grappling hooks — fimbriae — that latch onto bladder cells the way Velcro latches onto fabric.</div>
+<div class="talk">
+<p>Picture a battlefield. On one side: bacteria armed with adhesins (grappling hooks), toxins (artillery), capsules (armour), and biofilms (fortresses). On the other: your urinary tract — a surprisingly well-defended fortress with flowing moats (urine flow), sticky walls (GAG layer), chemical weapons (acidic pH, organic acids), and patrolling guards (white cells, IgA, lactobacilli).</p>
+<p>Most of the time, the fortress wins. Urine flushes invaders out before they can stick. But give the bacteria a foothold — a stone to hide behind, a catheter to climb, a prostate to shelter in — and the siege begins. Ascending infection is the main route: periurethral colonisation → urethra → bladder → reflux up the ureters → kidney. Haematogenous spread is rarer but nastier: S. aureus riding the bloodstream straight to the renal cortex, or TB seeding silently and waking up years later.</p>
+<p>Know your enemy's roster. E. coli is the common soldier. Proteus is the sapper — it alkalinises urine and builds struvite stone fortresses. Pseudomonas is the opportunist, striking after antibiotics have cleared the field. Enterococcus is the survivor, shrugging off cephalosporins. And in South Asia, ESBL-producing strains are the elite troops — resistant to our usual weapons, demanding carbapenems or fosfomycin. Local antibiograms are your intelligence reports; read them before you deploy.</p>
+</div>
+<table>
+<tr><th>Organism</th><th>Clinical association</th></tr>
+<tr><td>Escherichia coli</td><td>70–95% of uncomplicated UTI; uropathogenic strains (UPEC)</td></tr>
+<tr><td>Staphylococcus saprophyticus</td><td>Young sexually active women; Gram-positive, novobiocin-resistant</td></tr>
+<tr><td>Klebsiella pneumoniae</td><td>Healthcare-associated; ESBL producer</td></tr>
+<tr><td>Proteus mirabilis</td><td>Urease-producing → alkaline urine → struvite stones</td></tr>
+<tr><td>Enterococcus faecalis</td><td>Gram-positive; nitrite-negative dipstick; instrumentation</td></tr>
+<tr><td>Pseudomonas aeruginosa</td><td>Catheters, prior antibiotics, structural abnormality</td></tr>
+<tr><td>Staphylococcus aureus</td><td>Haematogenous renal cortical abscess</td></tr>
+<tr><td>Candida spp.</td><td>Diabetes, catheters, broad-spectrum antibiotics</td></tr>
+</table>
+<ul class="ref">
+<li><b>Routes:</b> ascending (dominant) · haematogenous (S. aureus, M. tuberculosis) · lymphatic / direct extension (rare).</li>
+<li><b>Virulence:</b> type 1 fimbriae (FimH) → bladder; P fimbriae (papG) → kidney; haemolysin, aerobactin, K capsule, biofilm.</li>
+<li><b>Host defence:</b> unobstructed flow · complete emptying · urine osmolality/pH · Tamm–Horsfall protein · GAG layer · vaginal lactobacilli + oestrogen · secretory IgA · prostatic zinc factor.</li>
+<li><b>Risk factors:</b> obstruction (stones, BPH, stricture) · VUR · catheter (≈3–8% bacteriuria/day) · diabetes · pregnancy · immunosuppression · spermicides · instrumentation.</li>
+</ul>
+<div class="refnote">🌏 <b>South Asian context:</b> ESBL-producing E. coli and high fluoroquinolone resistance are widely reported across India and Pakistan. Empirical therapy must reflect local antibiograms; ICMR guidance discourages routine empirical fluoroquinolones for UTI where resistance is high.</div>
+<div class="miss">⚠️ DON'T MISS THIS: biofilm on a catheter or stone is a bacterial fortress — antibiotics alone won't breach it. And a nitrite-negative dipstick does not rule out UTI: Enterococcus and S. saprophyticus don't reduce nitrates.</div>
+</section>
+
+<div style="display:flex;gap:12px;margin:18px 0">
+  <a class="testbtn" href="#" onclick="openTest(event,'practice');return false" style="flex:1">Take Practice Test 1 →</a>
+  <button class="testbtn" onclick="openTest(event,'exam')" style="flex:1;background:#d64545;border:none;cursor:pointer">🎓 Exam Mode (10 Q, 15 min)</button>
+</div>
+<div class="testnote">Open book · answers &amp; explanations shown after submission</div>
+<div class="navrow"><a href="#top">↑ Contents</a><a href="#m2">Next: Module 2 →</a></div>
+
+<!-- ============ MODULE 2 ============ -->
+<div class="mhead" id="m2"><div class="num">MODULE 2</div><h2>Lower UTI &amp; Urethritis</h2><p>§4 Acute Cystitis · §5 Urethritis &amp; Sexually Transmitted Infections</p></div>
+
+<section id="cystitis">
+<h3 class="sec">§4. Lower UTI: Acute Cystitis</h3>
+<div class="hook">🎯 Three days of burning, frequency every hour, and a dipstick that lights up like a Christmas tree. Cystitis, right? Probably. But ask one question before you write the prescription: any fever or flank pain? If yes — this story just changed genre: from a bladder anecdote to a kidney thriller.</div>
+<div class="talk">
+<p>Cystitis is the common cold of urology: frequent, unpleasant, almost never dangerous — and almost never deserving of the artillery we aim at it. The bladder mucosa is a battlefield where a short, well-chosen course wins cleanly. The mistakes happen at the edges.</p>
+<p>First edge: calling pyelonephritis "cystitis" because the dipstick looked the same. Fever and flank pain are your genre markers — they send you straight to §6. Second edge: treating a lab report instead of a patient. Asymptomatic bacteriuria in an elderly catheterised man is not an infection to attack; it is a colony to ignore — except in two sacred situations: pregnancy, and before a urological procedure that breaches the mucosa. Third edge: recurrence. When a woman returns with her fourth episode this year, antibiotics alone are a treadmill; the art is prevention — vaginal oestrogen after menopause, methenamine, behavioural measures — with daily antibiotics only as the last rung of the ladder.</p>
+<p>And one pharmacology pearl worth tattooing on your memory: nitrofurantoin and fosfomycin are <b>bladder drugs</b>. They concentrate in urine, not in kidney or prostate tissue. Prescribe them for pyelonephritis and you have treated the urine while the kidney burns.</p>
+</div>
+<ul class="ref">
+<li><b>Clinical picture:</b> dysuria, frequency, urgency, suprapubic pain, cloudy/malodorous urine, ± terminal haematuria. Fever and flank pain are ABSENT.</li>
+<li><b>Dipstick:</b> leukocyte esterase + nitrite; nitrite negative with Enterococcus, S. saprophyticus.</li>
+<li><b>Culture indicated:</b> men, pregnancy, recurrence, treatment failure, atypical presentation, suspected complicated UTI.</li>
+<li><b>Differential:</b> urethritis/STI, vaginitis, bladder pain syndrome, urinary TB, distal ureteric stone, carcinoma in situ.</li>
+<li><b>First-line (uncomplicated):</b> nitrofurantoin, fosfomycin trometamol, pivmecillinam; TMP-SMX only where resistance is low. Fluoroquinolones reserved.</li>
+<li><b>Recurrent UTI ladder:</b> behaviour → vaginal oestrogen (postmenopausal) → non-antibiotics (methenamine, immunoactive prophylaxis) → antibiotic prophylaxis (continuous / post-coital / self-start).</li>
+<li><b>Treat ASB only:</b> pregnancy; before mucosa-breaching urological procedures. Do NOT treat: catheterised, elderly, diabetes, spinal cord injury, non-urological surgery.</li>
+</ul>
+<div class="miss">⚠️ DON'T MISS THIS: fever + flank pain = not cystitis. Nitrofurantoin/fosfomycin = bladder only. ASB: treat only pregnancy and pre-procedure.</div>
+<div style="background:#fff;border:1px solid var(--line);border-left:5px solid #d64545;border-radius:8px;padding:16px;margin:20px 0"><h4 style="margin:0 0 12px;color:#d64545">⚡ SURGICAL MANAGEMENT — WHEN TO INTERVENE</h4><ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.7"><li><b>Indication:</b> Symptoms persist &gt;48–72 h despite correct antibiotics OR signs of obstruction/abscess.</li><li><b>Action:</b> Renal/bladder ultrasound → CT if hydronephrosis or mass detected.</li><li><b>Intervention:</b> Ureteric stent / PCN if obstructed pyelonephritis suspected; Transurethral resection/drainage if bladder abscess/tumour found.</li><li><b>⛔ Not indicated:</b> Simple acute cystitis without complications.</li></ul></div>
+<div style="background:#fff;border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px;padding:16px;margin:20px 0">
+<h4 style="margin:0 0 12px;color:var(--ink)">💊 ANTIMICROBIAL THERAPY — ACUTE CYSTITIS</h4>
+<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.7">
+<li><b>🟢 First-line (Uncomplicated):</b> Nitrofurantoin 100 mg BID × 5 days OR Fosfomycin trometamol 3 g single dose. Pivmecillinam 400 mg TID × 5–7 days where available.</li>
+<li><b>🟡 Second-line / Alternatives:</b> TMP-SMX DS BID × 3 days <i>only if local resistance &lt;20%</i>. Amoxicillin-clavulanate or oral cephalosporins (Cefixime/Cefpodoxime) × 5–7 days for pregnancy or intolerance.</li>
+<li><b>🔴 Avoid:</b> Fluoroquinolones for uncomplicated cystitis (collateral damage). Nitrofurantoin/Fosfomycin do NOT achieve renal tissue levels — never use for pyelonephritis.</li>
+<li><b>🌏 South Asia Note:</b> High ESBL prevalence. If no improvement on empirical therapy within 48 h, obtain culture and escalate based on antibiogram. ICMR discourages routine empirical FQs.</li>
+</ul>
+</div>
+</section>
+
+<section id="urethritis">
+<h3 class="sec">§5. Urethritis &amp; Sexually Transmitted Infections</h3>
+<div class="hook">🎯 A young man walks in with "a bit of discharge and burning". Two microbes are waiting behind that sentence — a gonococcus and a chlamydia — and they do not send invitations. Whatever you prescribe must cover the guest list, and whoever shared the bed must be treated too, or the ping-pong starts again next month.</div>
+<div class="talk">
+<p>Urethritis is where urology meets sexual health, and where silence does the most damage. Patients under-report, doctors under-ask, and the organism nobody asked about keeps climbing: epididymis, prostate — and in the partner, PID and tubal infertility without a single symptom. The clinical split is classic: gonococcal urethritis arrives like a storm — abrupt, profuse purulent discharge; non-gonococcal creeps in like fog — scanty, mucoid, weeks later. But eyes lie; NAAT tells the truth.</p>
+<p>In settings where NAAT is a luxury — and in much of South Asia it still is — syndromic management with colour-coded kits is the pragmatic bridge: treat the syndrome now, test if you can, and never let "no lab" mean "no treatment". Remember that kit compositions are periodically revised for resistance — follow the current national guideline.</p>
+<p>The second half of the consultation is not a prescription, it is a conversation: partners, condoms, HIV and syphilis screening. A urethritis cured in the patient but left untreated in the partner is a boomerang with a schedule.</p>
+</div>
+<table>
+<tr><th>Feature</th><th>Gonococcal</th><th>Non-gonococcal (NGU)</th></tr>
+<tr><td>Incubation</td><td>2–7 days</td><td>1–5 weeks</td></tr>
+<tr><td>Discharge</td><td>Profuse, purulent</td><td>Scanty, mucoid</td></tr>
+<tr><td>Onset</td><td>Abrupt</td><td>Insidious</td></tr>
+<tr><td>Main agents</td><td>N. gonorrhoeae</td><td>C. trachomatis, M. genitalium, T. vaginalis</td></tr>
+</table>
+<ul class="ref">
+<li><b>Diagnosis:</b> urethral smear Gram stain (intracellular Gram-negative diplococci); NAAT on first-void urine/swab = reference standard; ≥2 WBC/HPF smear or ≥10 WBC/HPF first-void urine supports urethritis.</li>
+<li><b>Management:</b> injectable third-generation cephalosporin for gonorrhoea + anti-chlamydial cover (doxycycline) unless excluded; M. genitalium — resistance-guided, moxifloxacin where indicated.</li>
+<li><b>Always:</b> partner notification &amp; treatment, abstinence until completion, HIV/syphilis/hep B screening, condom counselling.</li>
+<li><b>Complications:</b> epididymitis, stricture, prostatitis, reactive arthritis, infertility, disseminated gonococcal infection; PID in partners.</li>
+</ul>
+<div class="miss">⚠️ DON'T MISS THIS: discharge + dysuria in a man = urethritis until proven otherwise; confirm with NAAT/smear; treat the partner; screen for HIV and syphilis.</div>
+</section>
+
+<div class="testbtn" style="background:#c3cad4;cursor:not-allowed;color:#fff">Practice Test 2 — in development</div>
+<div class="testnote">Tests for Modules 2–5 are still being written. Module 1 tests are available above.</div>
+<div class="navrow"><a href="#m1">← Module 1</a><a href="#top">↑ Contents</a><a href="#m3">Next: Module 3 →</a></div>
+
+<!-- ============ MODULE 3 ============ -->
+<div class="mhead" id="m3"><div class="num">MODULE 3</div><h2>Upper UTI &amp; Complications</h2><p>§6 Pyelonephritis · §7 Abscesses &amp; Life-Threatening Complications</p></div>
+
+<section id="pyelonephritis">
+<h3 class="sec">§6. Upper UTI: Acute &amp; Chronic Pyelonephritis</h3>
+<div class="hook">🎯 Fever 39 °C, shaking chills, a patient who cannot lie still because the flank hurts too much. This is not the bladder complaining politely — this is the kidney under siege. And somewhere behind that fever may be a blocked ureter turning the whole system into a pressure cooker of pus. Miss the obstruction and no antibiotic on earth will save you.</div>
+<div class="talk">
+<p>Pyelonephritis is cystitis's dangerous older sibling. Same bacteria, same ascending route — but now they have reached the renal parenchyma, and the body answers with a full systemic alarm: high fever, rigors, nausea, costovertebral tenderness. The classic triad is fever + flank pain + CVA tenderness, though older adults may present with nothing but confusion and malaise — which is exactly why "UTI in the elderly" should never be diagnosed without thinking about the kidneys.</p>
+<p>The single most important question in acute pyelonephritis is not "which antibiotic?" but <b>"is anything blocking the way out?"</b> An infected, obstructed kidney is a urological emergency — a closed space filling with pus under pressure, bacteria showering into the bloodstream with every heartbeat. Antibiotics cannot sterilise an obstructed system; they merely buy time while you decompress it. A stent or a percutaneous nephrostomy is not an optional extra — it is the treatment. Drill this in: <i>obstruction plus infection equals drain now</i>.</p>
+<p>Chronic pyelonephritis is the slow-motion version: repeated insults, often from reflux or long-standing obstruction, leaving coarse cortical scars over blunted, deformed calyces — classically at the poles. The kidney shrinks, blood pressure climbs, protein leaks, and years later the patient lands in a nephrology clinic with CKD whose origin was a childhood infection nobody imaged. Treat the cause early; the scars do not un-form.</p>
+</div>
+<ul class="ref">
+<li><b>Classic triad:</b> fever &gt;38 °C + flank pain + costovertebral angle tenderness; ± nausea/vomiting. LUTS may be absent.</li>
+<li><b>Investigations:</b> urinalysis + <b>urine culture before antibiotics</b>, CBC, CRP, creatinine; blood cultures if systemically unwell.</li>
+<li><b>Imaging:</b> <b>ultrasound first</b> to exclude obstruction/hydronephrosis; <b>contrast CT</b> if severe, stone/abscess/gas suspected, or no improvement within 48–72 h.</li>
+<li><b>Admit if:</b> sepsis, cannot tolerate oral intake, pregnancy, obstruction, solitary/transplant kidney, immunosuppression, diagnostic uncertainty.</li>
+<li><b>Treatment:</b> tissue-penetrating agents (3rd-gen cephalosporin, aminoglycoside ± ampicillin, fluoroquinolone where susceptible, carbapenem if ESBL); IV → oral step-down; total <b>7–14 days</b> (longer in males/bacteraemia). Always exclude obstruction.</li>
+<li><b>Chronic pyelonephritis:</b> reflux nephropathy / chronic obstruction → polar cortical scars, blunted calyces → hypertension, proteinuria/FSGS, progressive CKD. Relieve obstruction, control BP, monitor function.</li>
+</ul>
+<div class="miss">⚠️ GOLDEN RULE: Obstruction + infection = urological emergency. Antibiotics alone fail. Decompress first — ureteric stent or percutaneous nephrostomy — then treat.</div>
+<div style="background:#fff;border:1px solid var(--line);border-left:5px solid #d64545;border-radius:8px;padding:16px;margin:20px 0"><h4 style="margin:0 0 12px;color:#d64545">⚡ URGENT DECOMPRESSION — INDICATIONS &amp; METHODS</h4><p style="margin:0 0 8px;font-size:15px"><b>Absolute indications for immediate drainage (within hours):</b></p><ul style="margin:0 0 16px;padding-left:20px;font-size:15px;line-height:1.7"><li>Obstructed infected kidney (hydronephrosis + fever/sepsis)</li><li>Solitary/transplant kidney with obstruction</li><li>Bilateral obstruction</li><li>Persistent sepsis despite 24–48 h appropriate IV antibiotics</li><li>Large stone burden (&gt;1 cm) with concurrent infection</li></ul><p style="margin:0 0 8px;font-size:15px"><b>Methods of choice:</b></p><ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.7"><li><b>Retrograde ureteric stenting:</b> First-line if feasible; avoids external bag.</li><li><b>Percutaneous nephrostomy (PCN):</b> Preferred if stent fails, impassable stricture, severe sepsis, or pregnancy.</li><li><b>Open/laparoscopic drainage:</b> Rare; only if endoscopic methods impossible and patient unstable.</li></ul></div>
+<div style="background:#fff;border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px;padding:16px;margin:20px 0">
+<h4 style="margin:0 0 12px;color:var(--ink)">💊 ANTIBIOTIC STRATEGY — PYELONEPHRITIS</h4>
+<ul style="margin:0 0 16px;padding-left:20px;font-size:15px;line-height:1.7">
+<li><b>🟢 Empirical (Community-acquired, non-severe):</b> Ceftriaxone 1–2 g IV q24h OR Gentamicin + Ampicillin. Step down to oral Ciprofloxacin/Levofloxacin or Cefixime once afebrile × 48 h. Total duration 7–14 days.</li>
+<li><b>🟡 Severe / Sepsis / Healthcare-associated:</b> Meropenem 1 g IV q8h OR Piperacillin-Tazobactam 4.5 g IV q6–8h. De-escalate at 48–72 h based on culture.</li>
+<li><b>🔴 Pregnancy:</b> Ceftriaxone or Aztreonam. ⛔ Avoid FQs, Aminoglycosides (relative), Nitrofurantoin at term.</li>
+<li><b>🌏 South Asia Note:</b> If no clinical response to Ceftriaxone within 48 h, suspect ESBL → escalate to Carbapenem empirically while awaiting culture.</li>
+</ul>
+<h4 style="margin:0 0 12px;color:var(--redb)">⚡ URGENT DECOMPRESSION — DO NOT DELAY</h4>
+<p style="margin:0;font-size:15px;line-height:1.7"><b>Indications for Stent/Nephrostomy within hours:</b></p>
+<ul style="margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.7">
+<li>Obstructed infected kidney (hydronephrosis + fever/sepsis)</li>
+<li>Solitary/transplant kidney with obstruction</li>
+<li>Bilateral obstruction</li>
+<li>Persistent sepsis despite 24–48 h of appropriate antibiotics</li>
+<li>Large stone burden (&gt;1 cm) with concurrent infection</li>
+</ul>
+</div>
+</section>
+
+<section id="complications">
+<h3 class="sec">§7. Abscesses &amp; Life-Threatening Complications</h3>
+<div class="hook">🎯 Five days of "pyelonephritis", the right antibiotics on board, and the fever simply will not quit. Somewhere the infection has walled itself off — a pocket of pus that drugs cannot reach. Or worse: gas crackling under the skin of the perineum, pain wildly out of proportion to what you see. These are the moments that separate a routine admission from a death. Speed, not elegance, wins here.</div>
+<div class="talk">
+<p>When infection stops responding, think in spaces and gases. A <b>renal abscess</b> is a walled-off collection: cortical ones arrive by blood (<i>S. aureus</i>), corticomedullary ones climb up from below (coliforms, often with a stone). A <b>perinephric abscess</b> is sneakier — fever lingering past day four or five despite correct therapy, a flank mass, a psoas that hurts when the hip extends, even a scoliosis away from the pain. CT settles it; small collections may yield to antibiotics, larger ones must be drained. The lesson repeats itself: pus under pressure needs a hole, not another drug.</p>
+<p>Then come the gases. <b>Emphysematous pyelonephritis</b> is a necrotising, gas-forming catastrophe, over 90% in poorly controlled diabetics — glucose fermenting into gas inside the renal parenchyma. CT maps the destruction; management is resuscitation, antibiotics, percutaneous drainage, and nephrectomy when the kidney is lost. Mortality is high, and hesitation costs lives. Its bladder cousin, emphysematous cystitis, is usually kinder and often managed conservatively.</p>
+<p>Two more to file away. <b>Xanthogranulomatous pyelonephritis</b> is a chronically obstructed, stone-filled kidney turned into a mass of lipid-laden macrophages — the "bear-paw" sign on CT — that mimics cancer and usually ends in nephrectomy. And <b>papillary necrosis</b> — sloughed papillae from diabetes, analgesic abuse, obstruction or sickle cell — can itself obstruct and mimic a stone.</p>
+<p>Finally, the systemic endgame: <b>urosepsis</b>. Recognise it early with qSOFA — fast breathing, altered mentation, low systolic pressure. The clock starts now: cultures, broad-spectrum antibiotics within the hour, fluids, pressors to hold perfusion, and urgent source control. And if the perineum is dusky, crepitant and agonisingly tender — that is <b>Fournier gangrene</b>, necrotising fasciitis of the genitals. Pain out of proportion is the whisper; crepitus and toxicity are the shout. The only correct move is immediate radical debridement. Tomorrow is too late.</p>
+</div>
+<ul class="ref">
+<li><b>Renal cortical abscess:</b> haematogenous, <i>S. aureus</i>. <b>Corticomedullary:</b> ascending, coliforms, stones/obstruction.</li>
+<li><b>Perinephric abscess:</b> fever &gt;4–5 days despite antibiotics, flank mass, psoas irritation, scoliosis, raised hemidiaphragm. CT diagnostic. &lt;3 cm may resolve; larger → <b>drainage</b>.</li>
+<li><b>Emphysematous pyelonephritis:</b> gas in parenchyma; &gt;90% poorly controlled diabetes. Resuscitation + antibiotics + <b>percutaneous drainage</b>; nephrectomy if extensive. High mortality.</li>
+<li><b>Emphysematous cystitis:</b> gas in bladder wall/lumen, usually diabetic; often conservative + drainage.</li>
+<li><b>XGP:</b> chronic obstruction + staghorn calculus, <i>Proteus/E. coli</i>; lipid-laden macrophages; "bear-paw" sign; mimics malignancy → <b>nephrectomy</b>.</li>
+<li><b>Papillary necrosis:</b> diabetes, analgesic abuse, obstruction, sickle cell.</li>
+<li><b>Urosepsis (qSOFA):</b> RR ≥22, altered mentation, SBP ≤100 mmHg. Cultures → <b>antibiotics within 1 h</b> → fluids → vasopressors → <b>urgent source control</b>.</li>
+<li><b>Fournier gangrene:</b> polymicrobial necrotising fasciitis; diabetes/alcohol/immunosuppression; pain out of proportion → crepitus → dusky skin → toxicity. <b>Immediate radical debridement</b> + broad antibiotics + ICU.</li>
+</ul>
+<div class="miss">⚠️ DON'T MISS THIS: fever that won't break on correct antibiotics → look for a drainable collection. Gas in the kidney or under perineal skin → act now. Pain out of proportion in the perineum → Fournier → surgery immediately.</div>
+</section>
+
+<div class="testbtn" style="background:#c3cad4;cursor:not-allowed;color:#fff">Practice Test 3 — in development</div>
+<div class="testnote">Tests for Modules 2–5 are still being written. Module 1 tests are available above.</div>
+<div class="navrow"><a href="#m2">← Module 2</a><a href="#top">↑ Contents</a><a href="#m4">Next: Module 4 →</a></div>
+
+<!-- ============ MODULE 4 ============ -->
+<div class="mhead" id="m4"><div class="num">MODULE 4</div><h2>Male Genital Infections</h2><p>§8 Prostatitis · §9 Epididymitis, Orchitis &amp; Scrotal Emergencies</p></div>
+
+<section id="prostatitis">
+<h3 class="sec">§8. Prostatitis</h3>
+<div class="hook">🎯 "Chronic prostatitis" has probably launched more unnecessary antibiotic courses than any other label in urology. A man sits in your office exhausted by months of pelvic ache and his fifth round of ciprofloxacin — and nine times out of ten, there is no infection to treat at all. The hardest prescription here is sometimes the one you don't write.</div>
+<div class="talk">
+<p>The prostate is a difficult organ to infect and an even more difficult one to clear — which is precisely why the word "prostatitis" gets stretched to cover things that are not infections. The NIH classification draws the line cleanly. Category I, <b>acute bacterial prostatitis</b>, is the real emergency among them: a man systemically ill, dysuric, often in retention, with a prostate that is exquisitely tender, warm and boggy. Here antibiotics are unquestionably right — parenteral if severe, then oral for two to four weeks — and a gentle hand on examination, because vigorous massage can shower bacteria into the blood. If he cannot void, drain from above: a suprapubic catheter is kinder than forcing a tube through an inflamed urethra. And if the fever simply will not settle, suspect a prostatic abscess and image it.</p>
+<p>Category II, <b>chronic bacterial prostatitis</b>, is the great cause of the relapsing UTI in a man — the same organism returning again and again because it is hiding in prostatic tissue or calculi that antibiotics penetrate poorly. Localisation testing (the Meares–Stamey four-glass, or the simpler two-glass pre/post-massage test) pins the blame on the prostate, and treatment must be long — four to six weeks with a prostate-penetrating drug — or the reservoir refills the bladder the moment you stop.</p>
+<p>But Category III — <b>chronic prostatitis / chronic pelvic pain syndrome</b> — is where most of the action and most of the overtreatment live. This is pelvic pain lasting months, with LUTS and sexual dysfunction, and <b>no demonstrable infection</b>. The pelvic floor has often been clenching for so long it has forgotten how to let go — a fist that cannot open. Prescribing yet another antibiotic for that is like watering a plastic plant: heroic effort, zero effect, side effects for the soil. So we phenotype with UPOINT, score with NIH-CPSI, and treat the whole picture: alpha-blockers, analgesia, pelvic floor <i>relaxation</i> physiotherapy (not Kegels — the floor is already too tight), neuromodulators, psychological support. The honest answer to "give me one more course" is usually "let's do something that actually works."</p>
+</div>
+<table>
+<tr><th>NIH category</th><th>Entity</th><th>Key feature</th></tr>
+<tr><td>I</td><td>Acute bacterial prostatitis</td><td>Systemic illness, exquisitely tender prostate</td></tr>
+<tr><td>II</td><td>Chronic bacterial prostatitis</td><td>Recurrent UTI with the same organism, symptom-free intervals</td></tr>
+<tr><td>III</td><td>CP/CPPS (IIIa inflammatory, IIIb non-inflammatory)</td><td>Pain ≥3 months, no demonstrable infection</td></tr>
+<tr><td>IV</td><td>Asymptomatic inflammatory prostatitis</td><td>Incidental finding</td></tr>
+</table>
+<ul class="ref">
+<li><b>Category I:</b> avoid vigorous prostatic massage (bacteraemia risk); urine culture; parenteral → oral 2–4 weeks; acute retention → <b>suprapubic drainage preferred</b>; persistent fever → image for abscess → drain.</li>
+<li><b>Category II:</b> localisation testing (4-glass / 2-glass); prolonged therapy <b>4–6 weeks</b> with a prostate-penetrating agent; prostatic calculi may act as a nidus.</li>
+<li><b>Category III (CP/CPPS):</b> most common category; assess with <b>NIH-CPSI</b>, phenotype with <b>UPOINT</b>; multimodal care — alpha-blockers, analgesia, <b>pelvic floor relaxation physiotherapy</b>, neuromodulators, psychological support. Repeated antibiotics not justified once infection excluded.</li>
+<li><b>Category IV:</b> usually no treatment; consider in infertility work-up or elevated PSA.</li>
+</ul>
+<div class="miss">⚠️ DON'T MISS THIS: ~90% of "chronic prostatitis" is non-bacterial CPPS, not an infection. Acute bacterial prostatitis → no vigorous DRE, drain retention from above, image if fever persists. CP/CPPS → relax the pelvic floor, don't strengthen it.</div>
+<div style="background:#fff;border:1px solid var(--line);border-left:5px solid #d64545;border-radius:8px;padding:16px;margin:20px 0"><h4 style="margin:0 0 12px;color:#d64545">⚡ SURGICAL MANAGEMENT — PROSTATITIS</h4><ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.7"><li><b>Acute Urinary Retention (Cat I):</b> <b>Suprapubic catheterisation</b> preferred over urethral to avoid bacteraemia/trauma. Remove once inflammation subsides.</li><li><b>Prostatic Abscess:</b> Indicated if fever/pain persists &gt;48–72 h on ABX or cavity &gt;1 cm on TRUS/MRI.<br>→ <b>Transrectal/transperineal needle aspiration</b> (first-line)<br>→ <b>TURP unroofing/resection</b> if multiloculated or failing aspiration.</li><li><b>Chronic Bacterial Prostatitis (Cat II):</b> Surgery rarely curative. Consider <b>TURP/prostatectomy</b> ONLY if concomitant BPH/stone acting as nidus AND medical therapy failed × 3 months.</li><li><b>⛔ Contraindicated:</b> Vigorous prostatic massage in acute phase (risk of sepsis).</li></ul></div>
+<div style="background:#fff;border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px;padding:16px;margin:20px 0">
+<h4 style="margin:0 0 12px;color:var(--ink)">💊 CATEGORY-SPECIFIC THERAPY — PROSTATITIS</h4>
+<ul style="margin:0 0 16px;padding-left:20px;font-size:15px;line-height:1.7">
+<li><b>Category I (Acute Bacterial):</b> Ceftriaxone/Gentamicin IV → Oral FQ (Ciprofloxacin/Levofloxacin) or TMP-SMX × 2–4 weeks. ⛔ No vigorous DRE. Suprapubic catheter if retention.</li>
+<li><b>Category II (Chronic Bacterial):</b> FQ or TMP-SMX × 4–6 weeks. Consider alpha-blocker adjunct. Re-culture at week 4.</li>
+<li><b>Category III (CPPS):</b> ⛔ NO ROUTINE ANTIBIOTICS. Multimodal: Alpha-blocker + NSAID + Pelvic floor relaxation PT + Neuromodulator.</li>
+</ul>
+<h4 style="margin:0 0 12px;color:var(--redb)">⚡ SURGICAL INTERVENTION</h4>
+<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.7">
+<li><b>Prostatic Abscess:</b> Transrectal/transperineal drainage or TURP unroofing if &gt;1 cm or failing medical therapy × 48–72 h.</li>
+<li><b>Acute Retention:</b> Suprapubic catheter preferred over urethral in acute phase.</li>
+</ul>
+</div>
+</section>
+
+<section id="epididymitis">
+<h3 class="sec">§9. Epididymitis, Orchitis &amp; Scrotal Emergencies</h3>
+<div class="hook">🎯 A teenager is brought in doubled over with sudden, savage scrotal pain and a vomit on the floor. The ultrasound slot is "tomorrow morning". That is the sentence that loses testes. In the acute scrotum, the question is never "what does it look like?" — it is "could this be torsion?", and the answer must be assumed yes until a surgeon's hands prove otherwise.</div>
+<div class="talk">
+<p>The scrotum tolerates no procrastination, because its blood supply runs on a timer. <b>Testicular torsion</b> twists the spermatic cord and strangles the testis: sudden severe pain, a high-riding transversely lying testis, an absent cremasteric reflex, nausea and vomiting, and — crucially — no fever and a normal urinalysis early on. Peak age is 12–18. Salvage is over 90% within six hours and falls off a cliff after that. So the rule is brutal and simple: <b>torsion until proven otherwise</b>. If suspicion is high, you explore — you do not wait for imaging, because the scan you are waiting for is the hours you are losing. At operation you fix both sides; the other testis is a future accident waiting to happen.</p>
+<p><b>Epididymitis</b>, by contrast, usually arrives gradually — unilateral pain and swelling that begins at the epididymis, sometimes fever, sometimes urethral discharge — and it asks a different first question: how old is the patient? Under 35 and sexually active, think <i>Chlamydia</i> and <i>gonorrhoea</i>; over 35, or with BPH, instrumentation, or insertive anal intercourse, think enteric coliforms. The aetiology sets the drug. Doppler ultrasound helps when the diagnosis is genuinely in doubt — increased flow in epididymitis, absent flow in torsion — but it must never delay the knife when torsion is likely. Prehn's sign (relief on elevation) is famously unreliable; do not stake a testis on it.</p>
+<p><b>Mumps orchitis</b> follows parotitis in post-pubertal males and can leave atrophy and subfertility; care is supportive. And lurking at the extremes of severity is <b>Fournier gangrene</b> again — pain out of proportion in the perineum, crepitus, dusky skin, a patient turning septic. Debride now. The complications of getting epididymo-orchitis wrong — abscess, infarction, chronic pain, subfertility — are bad enough; missing torsion or Fournier is catastrophic.</p>
+</div>
+<ul class="ref">
+<li><b>Age-dependent aetiology:</b> &lt;35 y, sexually active → <i>C. trachomatis, N. gonorrhoeae</i>; &gt;35 y / BPH / instrumentation / insertive anal intercourse → enteric organisms (<i>E. coli</i>, coliforms).</li>
+<li><b>Clinical:</b> gradual unilateral scrotal pain/swelling, tenderness starting at epididymis, ± fever, ± urethral discharge. Prehn sign unreliable.</li>
+<li><b>Investigations:</b> urinalysis, urine culture, NAAT for STI, <b>colour Doppler US</b> (increased flow in epididymitis; absent in torsion).</li>
+<li><b>Management:</b> targeted antimicrobials <b>10–14 days</b> (longer if prostatitis coexists), scrotal support, analgesia, bed rest, partner treatment if STI-related.</li>
+<li><b>Mumps orchitis:</b> post-pubertal, follows parotitis; supportive; may cause atrophy/subfertility.</li>
+<li><b>Complications:</b> abscess, testicular infarction, chronic pain, subfertility.</li>
+</ul>
+<div class="refnote">🚨 <b>TESTICULAR TORSION — TIME IS TESTIS:</b> sudden severe pain, high-riding transverse testis, absent cremasteric reflex, nausea/vomiting, no early fever, normal UA, peak 12–18 y. <b>If suspicion is high, explore — do not wait for imaging.</b> Salvage &gt;90% within 6 h. Bilateral fixation at surgery.</div>
+<div class="miss">⚠️ DON'T MISS THIS: acute scrotum → exclude torsion first, always. Doppler aids doubt but must not delay surgery. Fournier gangrene → pain out of proportion → immediate debridement.</div>
+<div style="background:#fff;border:1px solid var(--line);border-left:5px solid #d64545;border-radius:8px;padding:16px;margin:20px 0"><h4 style="margin:0 0 12px;color:#d64545">⚡ SURGICAL EMERGENCIES — ACUTE SCROTUM</h4><ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.7"><li><b>Testicular Torsion:</b> <b>Immediate scrotal exploration</b> if high clinical suspicion. Do NOT wait for Doppler if delay &gt;1 h.<br>→ Detorsion + viability assessment<br>→ <b>Bilateral orchidopexy</b> (fix both testes)<br>→ Orchidectomy if necrotic/non-viable</li><li><b>Epididymal/Testicular Abscess:</b> Indicated if focal fluctuation on US or failing ABX × 48–72 h.<br>→ <b>Incision &amp; drainage</b> (scrotal approach)<br>→ <b>Epididymectomy/orchidectomy</b> if extensive necrosis</li><li><b>Fournier Gangrene:</b> <b>Emergency radical debridement</b> of all necrotic tissue until healthy bleeding margins. Repeat debridement q24–48 h. Hyperbaric O₂ adjunctive.</li></ul></div>
+<div style="background:#fff;border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px;padding:16px;margin:20px 0">
+<h4 style="margin:0 0 12px;color:var(--ink)">💊 AGE-DEPENDENT ANTIMICROBIAL THERAPY</h4>
+<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.7">
+<li><b>&lt;35 y / Sexually active:</b> Ceftriaxone 500 mg IM stat + Doxycycline 100 mg BID × 10–14 days. Treat partner.</li>
+<li><b>&gt;35 y / BPH / Instrumentation / Insertive anal intercourse:</b> Levofloxacin 500 mg OD × 10–14 days OR Ofloxacin 200 mg BID × 14 days. Cover enteric organisms.</li>
+<li><b>Severe / Systemic symptoms:</b> Admit for IV Ceftriaxone or Gentamicin → step down to oral when afebrile.</li>
+<li><b>🌏 South Asia Note:</b> High STI co-infection rates. Always screen/treat for Chlamydia/Gonorrhoea in sexually active men regardless of age if risk factors present.</li>
+</ul>
+</div>
+</section>
+
+<div class="testbtn" style="background:#c3cad4;cursor:not-allowed;color:#fff">Practice Test 4 — in development</div>
+<div class="testnote">Tests for Modules 2–5 are still being written. Module 1 tests are available above.</div>
+<div class="navrow"><a href="#m3">← Module 3</a><a href="#top">↑ Contents</a><a href="#m5">Next: Module 5 →</a></div>
+
+<!-- ============ MODULE 5 ============ -->
+<div class="mhead" id="m5"><div class="num">MODULE 5</div><h2>TB, Special Cases &amp; Management</h2><p>§10 GU Tuberculosis · §11 Special Groups · §12 Diagnostic Algorithm · §13 Treatment · §14 Prevention</p></div>
+
+<section id="tb">
+<h3 class="sec">§10. Genitourinary Tuberculosis</h3>
+<div class="hook">🎯 A "recurrent UTI" that never quite clears, acidic urine swimming with white cells, and culture after culture coming back sterile. In South Asia this constellation has a name that should spring to mind before you reach for yet another cephalosporin: tuberculosis — the silent invader that seeds the kidney in youth and announces itself decades later.</div>
+<div class="talk">
+<p>Genitourinary TB is extrapulmonary TB wearing a urological disguise, and in India and Pakistan — among the highest TB-burden countries on earth — it is common enough that "sterile pyuria" should be a trigger word, not a curiosity. The story begins years earlier: during primary infection, tubercle bacilli seed the renal cortex by blood and then sleep. Latency can last decades. Reactivation produces granulomas that ulcerate into papillae and calyces, then cavitate, strictures, and fibrosis.</p>
+</div>
+<ul class="ref">
+<li><b>Clinical clues:</b> sterile pyuria with acidic urine, microscopic haematuria, frequency/dysuria resistant to standard antibiotics, flank pain, constitutional symptoms, history of TB or contact.</li>
+<li><b>Diagnosis:</b> three consecutive early-morning full voided urine specimens for AFB smear, mycobacterial culture (reference standard), and NAAT/Xpert MTB/RIF.</li>
+<li><b>Imaging (CT urography/IVU):</b> moth-eaten calyces, infundibular strictures, "phantom calyx", pipe-stem ureter, beaded/corkscrew ureter, thimble bladder, autonephrectomy ("putty kidney").</li>
+<li><b>Genital TB:</b> beaded vas deferens, craggy epididymis, cold abscess/sinus, prostatic cavitation, infertility.</li>
+<li><b>Management:</b> standard multidrug anti-TB therapy per national programme; relieve obstruction early (stent/nephrostomy); reconstructive surgery once quiescent; nephrectomy for non-functioning symptomatic kidney.</li>
+</ul>
+<div class="miss">⚠️ DON'T MISS THIS: in South Asia, sterile pyuria = TB until proven otherwise. Relieve obstruction before or during anti-TB therapy to preserve renal function.</div>
+</section>
+
+<section id="special">
+<h3 class="sec">§11. Special Populations &amp; Situations</h3>
+<div class="hook">🎯 The same bacterium behaves differently in a pregnant woman, a diabetic, a catheterised patient, and an elderly man. One size does not fit all — and pretending it does is how complications happen.</div>
+<div class="talk">
+<p>Pregnancy turns asymptomatic bacteriuria into a ticking clock: untreated, up to 30% progress to pyelonephritis, with preterm labour and low birth weight risks. Screen once early, treat if positive, test of cure afterwards. Pyelonephritis in pregnancy means admission and IV therapy — no exceptions.</p>
+<p>In children, any febrile UTI warrants ultrasound and consideration of vesicoureteric reflux; DMSA scans detect scarring. In boys, always evaluate urologically.</p>
+<p>Catheter-associated UTI is a biofilm problem. Bacteriuria ≈3–8% per day; eradication is impossible while the catheter stays. Do not treat asymptomatic catheter bacteriuria. If symptomatic and the catheter has been in place long, replace it first, then culture from the new one. Remove catheters as early as possible.</p>
+<p>Diabetes invites emphysematous infections, papillary necrosis, abscesses, and fungal UTIs. Candiduria in an asymptomatic catheterised patient usually needs catheter removal, not antifungals.</p>
+<p>Any febrile UTI in a male implies tissue invasion (kidney/prostate) → investigate for obstruction/BPH/stones and treat ≥14 days.</p>
+<p>Older adults present atypically: confusion, falls, incontinence. Do not treat ASB or malodorous urine alone.</p>
+</div>
+<ul class="ref">
+<li><b>Pregnancy:</b> screen/treat ASB; pyelonephritis → admit + IV therapy. Avoid fluoroquinolones/tetracyclines.</li>
+<li><b>Children:</b> febrile UTI → ultrasound ± VUR workup; DMSA for scarring.</li>
+<li><b>Catheter:</b> do not treat asymptomatic bacteriuria; replace catheter if symptomatic; remove ASAP.</li>
+<li><b>Diabetes:</b> higher risk of emphysematous infection, papillary necrosis, abscess, fungal UTI.</li>
+<li><b>Men:</b> febrile UTI = complicated → investigate + treat ≥14 days.</li>
+<li><b>Elderly:</b> atypical presentations; do not treat ASB or odour alone.</li>
+</ul>
+<div class="miss">⚠️ DON'T MISS THIS: pregnancy + fever = admit. Catheter + symptoms = replace then culture. Male + fever = investigate + long course. Elderly + confusion ≠ automatic UTI.</div>
+</section>
+
+<section id="diagnosis">
+<h3 class="sec">§12. Diagnostic Algorithm &amp; Red Flags</h3>
+<div class="hook">🎯 You have five minutes before the next patient arrives. History, exam, dipstick, decision. The algorithm must be muscle memory, because hesitation costs kidneys and lives.</div>
+<div class="talk">
+<p>Step 1 — History: duration; fever/flank pain; discharge/sexual history; prior UTI/antibiotics; instrumentation; pregnancy; comorbidity; obstruction symptoms.</p>
+<p>Step 2 — Examination: temperature, haemodynamics, CVA tenderness, suprapubic tenderness, genital/scrotal exam, gentle DRE where indicated.</p>
+<p>Step 3 — Laboratory: dipstick → microscopy → culture before antibiotics; blood cultures/CBC/CRP/creatinine if systemic.</p>
+<p>Step 4 — Imaging decision: ultrasound first → CT if severe, non-resolving at 48–72 h, or stone/abscess/gas suspected. Doppler for any acute scrotum.</p>
+<p>Step 5 — Classify: uncomplicated / complicated / emergency → decide outpatient vs admission vs immediate intervention.</p>
+</div>
+<div class="refnote">🚨 <b>RED FLAGS — ESCALATE IMMEDIATELY:</b><br>
+Hypotension, tachypnoea, confusion, oliguria (urosepsis)<br>
+Fever with obstructed or solitary kidney<br>
+Acute retention<br>
+Gas on imaging<br>
+Pain out of proportion in perineum (Fournier)<br>
+Acute scrotum (torsion)<br>
+Pregnancy with fever<br>
+Immunosuppression/transplant</div>
+<div class="miss">⚠️ DON'T MISS THIS: red flags mean action now, not later. Obstruction + infection = drain. Acute scrotum = explore. Perineal pain out of proportion = debride.</div>
+</section>
+
+<section id="treatment">
+<h3 class="sec">§13. Treatment Principles &amp; Antimicrobial Stewardship</h3>
+<div class="hook">🎯 Antibiotics are weapons, not magic wands. Used wisely they save lives; used reflexively they breed resistance and miss the real problem. Source control beats prolonged drugs every time.</div>
+<div class="talk">
+<p>Principle 1: Culture before antibiotics whenever infection is complicated, recurrent, or severe.</p>
+<p>Principle 2: Match drug to tissue. Nitrofurantoin/fosfomycin = bladder only. Upper tract and male genital organs need tissue-penetrating agents.</p>
+<p>Principle 3: Empirical → targeted. Choose empirically by syndrome severity and local resistance; de-escalate on culture results.</p>
+<p>Principle 4: Source control precedes prolonged antibiotics: drain obstructed system, drain abscess, remove catheter, remove stone.</p>
+<p>Principle 5: Duration matters. Uncomplicated cystitis 3–5 days; pyelonephritis 7–14 days; acute bacterial prostatitis 2–4 weeks; chronic bacterial prostatitis 4–6 weeks; epididymitis 10–14 days; febrile UTI in male ≥14 days.</p>
+<p>Principle 6: Stewardship (WHO AWaRe). Prefer Access agents; reserve Watch/Reserve drugs; avoid reflex fluoroquinolone and carbapenem use.</p>
+</div>
+<div class="refnote">❌ <b>TEN COMMON MISTAKES:</b><br>
+1. Treating asymptomatic bacteriuria<br>
+2. Treating asymptomatic candiduria<br>
+3. Nitrofurantoin for pyelonephritis<br>
+4. Short courses for febrile UTI in men<br>
+5. Antibiotics without draining obstructed infected kidney<br>
+6. Repeated antibiotics for CP/CPPS<br>
+7. Missing torsion because ultrasound was "booked for tomorrow"<br>
+8. Vigorous prostatic massage in acute prostatitis<br>
+9. Ignoring the sexual partner<br>
+10. Diagnosing "cystitis" without asking about fever and flank pain</div>
+<div class="miss">⚠️ DON'T MISS THIS: source control &gt; antibiotics. Tissue penetration matters. De-escalate when culture returns. Never treat ASB except in pregnancy/pre-procedure.</div>
+</section>
+
+<section id="prevention">
+<h3 class="sec">§14. Prevention</h3>
+<div class="hook">🎯 The best UTI is the one that never happens. Prevention is cheaper, safer, and more effective than repeated antibiotic courses — if you know what actually works and what doesn't.</div>
+<div class="talk">
+<p>Behavioural measures: adequate fluid intake, avoid spermicides, complete bladder emptying, treat constipation, glycaemic control.</p>
+<p>Postmenopausal women: vaginal oestrogen — one of the best-evidenced preventive measures.</p>
+<p>Non-antibiotic options: methenamine hippurate; immunoactive prophylaxis (OM-89); cranberry products (modest, heterogeneous benefit); D-mannose — recent RCTs did not confirm benefit in primary care.</p>
+<p>Antibiotic prophylaxis: continuous low-dose, post-coital, or self-start therapy — reserve for selected patients after non-antibiotic measures fail.</p>
+<p>Catheter care: aseptic insertion, closed drainage, dependent-loop-free tubing, shortest possible duration, no routine irrigation/prophylaxis.</p>
+<p>Sexual health: condoms, partner notification/treatment, STI screening.</p>
+<p>Correct the cause: remove stones, relieve BPH/stricture, correct reflux, control diabetes.</p>
+</div>
+<div class="refnote">🧨 <b>MYTH-BUSTING CORNER:</b><br>
+"Chronic prostatitis is always an infection" → No; ~90% are non-bacterial (Category III)<br>
+"Cranberry juice cures UTI" → No; at best modest prevention, never treatment<br>
+"Every positive urine culture needs antibiotics" → No; ASB is usually left alone<br>
+"Cold weather causes UTI" → No; bacteria do, obstruction and host factors help them</div>
+<div class="miss">⚠️ DON'T MISS THIS: vaginal oestrogen works. Methenamine works. Cranberry/D-mannose evidence is weak. Fix the plumbing, don't just poison the water.</div>
+</section>
+
+<!-- KEY TAKE-HOME POINTS -->
+<section id="summary">
+<h3 class="sec">Key Take-Home Points</h3>
+<ol class="ref">
+<li>Bacteriuria and pyuria are findings, not diagnoses.</li>
+<li>Any UTI in a male is complicated and needs evaluation.</li>
+<li>Fever + flank pain = upper tract; treat with tissue-penetrating agents.</li>
+<li><b>Obstruction + infection = drain now.</b></li>
+<li>Nitrofurantoin and fosfomycin do not treat kidneys or prostate.</li>
+<li>Treat ASB only in pregnancy and before mucosa-breaching urological procedures.</li>
+<li>Acute scrotum = exclude torsion first, always.</li>
+<li>Sterile pyuria in South Asia → think tuberculosis.</li>
+<li>Most "chronic prostatitis" is a pelvic pain syndrome, not an infection.</li>
+<li>Pain out of proportion in the perineum → Fournier gangrene → surgery immediately.</li>
+</ol>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+<h3 class="sec">References &amp; Further Reading</h3>
+<ul class="ref">
+<li>EAU Guidelines on Urological Infections (current edition)</li>
+<li>Campbell–Walsh–Wein Urology, 12th ed.</li>
+<li>CDC STI Treatment Guidelines</li>
+<li>WHO gonorrhoea and AWaRe guidance</li>
+<li>NACO National Guidelines on STI/RTI (India)</li>
+<li>ICMR Treatment Guidelines for Antimicrobial Use</li>
+<li>NTEP / WHO TB guidance</li>
+<li>Surviving Sepsis Campaign</li>
+<li>AUA/CUA/SUFU Recurrent Uncomplicated UTI Guideline</li>
+</ul>
+</section>
+
+<!-- FOOTER -->
+<footer style="margin-top:60px;padding:40px 20px;background:#1c2333;color:#fff;text-align:center;border-radius:10px 10px 0 0;font-size:14px;line-height:1.7">
+<div style="font-weight:700;font-size:16px;margin-bottom:8px">GU Inflammatory Diseases — Educational Mini-Course</div>
+<div style="color:#a0aab5;margin-bottom:16px">
+<a href="#top" style="color:#8fb8d6;text-decoration:none;margin:0 8px">Home</a> ·
+<a href="#m1" style="color:#8fb8d6;text-decoration:none;margin:0 8px">Foundations</a> ·
+<a href="#m2" style="color:#8fb8d6;text-decoration:none;margin:0 8px">Lower UTI</a> ·
+<a href="#m3" style="color:#8fb8d6;text-decoration:none;margin:0 8px">Upper UTI</a> ·
+<a href="#m4" style="color:#8fb8d6;text-decoration:none;margin:0 8px">Male Genital</a> ·
+<a href="#m5" style="color:#8fb8d6;text-decoration:none;margin:0 8px">TB &amp; Management</a>
+</div>
+<div style="color:#7a8494;max-width:700px;margin:0 auto 16px">⚠️ Educational purposes only. This material summarises guideline-based principles and is not a prescribing reference. Clinical decisions must follow current national guidelines and local antimicrobial susceptibility data.</div>
+<div style="color:#5b6472;font-size:13px;margin-top:8px">
+    Omsk State Medical University<br>
+    Department of Surgical Diseases and Urology, CME
+</div>
+<div style="color:#5b6472;font-size:13px">© 2026</div>
+</footer>
+
+</main>
+</div>
+
+<!-- ================= TEST ENGINE START ================= -->
+<div id="test-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(28,35,51,0.9);z-index:9999;overflow-y:auto;padding:20px">
+  <div style="max-width:700px;margin:40px auto;background:#fff;border-radius:12px;padding:32px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.3)">
+    <button onclick="closeTest()" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;color:#5b6472">×</button>
+    <h2 id="test-title" style="margin:0 0 8px;font-size:22px;color:#1c2333">Practice Test 1</h2>
+    <div id="test-timer" style="font-size:18px;font-weight:700;color:#d64545;margin-bottom:20px;display:none">⏱ 15:00</div>
+    <div id="test-content"></div>
+
+    <button id="test-submit" onclick="submitTest()" style="width:100%;padding:14px;background:#0e7c66;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-top:24px;display:none">Submit Answers</button>
+
+    <div id="send-block" style="display:none;margin-top:20px;padding:16px;border:1px solid #e3e7ee;border-radius:10px;background:#f6f7fa">
+      <label style="display:block;font-weight:700;margin-bottom:8px">Your name and group</label>
+      <input id="student-name-input" type="text" placeholder="e.g. Ivanov I., Group 402" style="width:100%;padding:10px;border:1px solid #e3e7ee;border-radius:8px;font-size:15px">
+      <button id="yandex-submit-btn" onclick="sendToYandex()" style="width:100%;padding:12px;background:#2f6fed;color:#fff;border:none;border-radius:8px;font-weight:700;margin-top:12px;cursor:pointer">Send result to teacher</button>
+      <div id="send-status" style="margin-top:10px;font-size:14px"></div>
+    </div>
+
+    <button id="test-restart" onclick="closeTest()" style="width:100%;padding:14px;background:#fff;color:#0e7c66;border:2px solid #0e7c66;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px;display:none">Close &amp; Return to Lecture</button>
+  </div>
+</div>
+
+<script>
+// ================= БАЗА ВОПРОСОВ MODULE 1 =================
+const M1_QUESTIONS = [
+  {q:"The Kass criterion for significant bacteriuria in clean-catch midstream urine is:",o:["≥10² CFU/mL","≥10³ CFU/mL","≥10⁴ CFU/mL","≥10⁵ CFU/mL"],a:3,e:"Kass criterion: ≥10⁵ CFU/mL in clean-catch midstream urine. Lower thresholds apply if symptomatic (≥10³).",l:"#definitions"},
+  {q:"The most common pathogen in uncomplicated acute cystitis is:",o:["Klebsiella pneumoniae","Escherichia coli","Proteus mirabilis","Enterococcus faecalis"],a:1,e:"E. coli causes 70–95% of uncomplicated UTIs.",l:"#etiology"},
+  {q:"A 19-year-old sexually active woman with dysuria grows a Gram-positive, coagulase-negative, novobiocin-resistant coccus. The organism is:",o:["Staphylococcus aureus","Staphylococcus saprophyticus","Enterococcus faecalis","Streptococcus agalactiae"],a:1,e:"Novobiocin resistance distinguishes S. saprophyticus from other coagulase-negative staphylococci.",l:"#etiology"},
+  {q:"Which patient has a COMPLICATED UTI by definition?",o:["22-year-old non-pregnant woman, first episode of cystitis, normal urinary tract","30-year-old non-pregnant woman, second episode of cystitis, normal urinary tract","24-year-old man with acute cystitis","28-year-old non-pregnant woman with recurrent cystitis, no structural abnormality"],a:2,e:"Any UTI in a male is complicated by definition.",l:"#definitions"},
+  {q:"Which organism produces urease, alkalinises urine and promotes struvite stone formation?",o:["E. coli","Proteus mirabilis","Enterococcus faecalis","Chlamydia trachomatis"],a:1,e:"Proteus urease alkalinises urine → struvite stones.",l:"#etiology"},
+  {q:"Which adhesin is most closely associated with PYELONEPHRITIS rather than cystitis?",o:["Type 1 fimbriae","P fimbriae","Curli","Type IV pili"],a:1,e:"P fimbriae bind renal epithelium; Type 1 fimbriae bind bladder urothelium.",l:"#etiology"},
+  {q:"Type 1 fimbriae (FimH) mediate bacterial adherence primarily to:",o:["Renal tubular epithelium","Bladder urothelial umbrella cells (uroplakin)","Prostatic ductal epithelium","Vaginal squamous epithelium"],a:1,e:"FimH adhesin binds uroplakin on bladder umbrella cells.",l:"#etiology"},
+  {q:"RELAPSE is best defined as:",o:["A different organism isolated 4 weeks after therapy","The same organism recurring within 2 weeks of completing therapy","Any UTI occurring 6 months after treatment","A new organism isolated within 48 hours of admission"],a:1,e:"Relapse = same organism ≤2 weeks after therapy → search for persistent focus.",l:"#definitions"},
+  {q:"Recurrent UTI is defined as:",o:["≥1 episode per year","≥2 episodes in 6 months or ≥3 in 12 months","≥5 episodes in 2 years","Any episode after catheter removal"],a:1,e:"Recurrent UTI: ≥2 episodes in 6 months or ≥3 in 12 months.",l:"#definitions"},
+  {q:"The most common route of urinary tract infection is:",o:["Haematogenous","Lymphatic","Ascending","Direct extension from a bowel fistula"],a:2,e:"Ascending route is the dominant mechanism of infection.",l:"#etiology"},
+  {q:"A renal CORTICAL abscess arising by haematogenous spread is most often caused by:",o:["E. coli","Staphylococcus aureus","Proteus mirabilis","Candida albicans"],a:1,e:"Haematogenous cortical abscess is most often caused by S. aureus.",l:"#etiology"},
+  {q:"Tamm–Horsfall protein (uromodulin) is:",o:["A bacterial virulence factor","A urinary glycoprotein that inhibits bacterial adherence","An enzyme that alkalinises urine","A marker of glomerular injury"],a:1,e:"Uromodulin inhibits bacterial adherence — a host defence factor.",l:"#etiology"},
+  {q:"The approximate daily risk of acquiring bacteriuria with an indwelling urethral catheter is:",o:["<0.1% per day","3–8% per day","25% per day","50% per day"],a:1,e:"Catheter-associated bacteriuria risk: 3–8% per day.",l:"#etiology"},
+  {q:"Pyuria is defined as:",o:["≥10 WBC/mm³ in uncentrifuged urine","≥100 RBC/mm³","≥10⁵ CFU/mL","Protein >300 mg/L"],a:0,e:"Pyuria: ≥10 WBC/mm³ in uncentrifuged urine.",l:"#definitions"},
+  {q:"Which of the following uropathogens is GRAM-POSITIVE?",o:["Klebsiella pneumoniae","Pseudomonas aeruginosa","Enterococcus faecalis","Proteus mirabilis"],a:2,e:"Enterococcus is a Gram-positive coccus.",l:"#etiology"},
+  {q:"Extended-spectrum beta-lactamases (ESBL) hydrolyse:",o:["Carbapenems","Extended-spectrum cephalosporins such as cefotaxime","Nitrofurantoin","Aminoglycosides"],a:1,e:"ESBLs hydrolyse extended-spectrum cephalosporins but not carbapenems.",l:"#etiology"},
+  {q:"Biofilm formation on a urinary catheter:",o:["Increases bacterial susceptibility to antibiotics","Protects bacteria from antibiotics and host defences","Prevents bacteriuria","Consists exclusively of host proteins"],a:1,e:"Biofilm confers tolerance to antibiotics and immune clearance.",l:"#etiology"},
+  {q:"The main physiological change predisposing pregnant women to pyelonephritis is:",o:["Increased bladder capacity","Progesterone-induced ureteric smooth-muscle relaxation with mechanical compression causing urinary stasis","Decreased urinary glucose excretion","Increased urine osmolality"],a:1,e:"Progesterone relaxes ureteric smooth muscle + uterine compression → urinary stasis.",l:"#etiology"},
+  {q:"The most common predisposing factor for complicated UTI in elderly men is:",o:["Benign prostatic hyperplasia with bladder outlet obstruction","Category III chronic pelvic pain syndrome","Varicocele","Hydrocele"],a:0,e:"BPH with bladder outlet obstruction is the main risk factor in elderly men.",l:"#etiology"},
+  {q:"A urine dipstick NITRITE test may be falsely negative with:",o:["E. coli","Enterococcus faecalis","Klebsiella pneumoniae","Proteus mirabilis"],a:1,e:"Enterococci do not reduce nitrates → nitrite test may be negative despite UTI.",l:"#definitions"}
+];
+
+let currentMode = 'practice';
+let examQuestions = [];
+let userAnswers = {};
+let timerInterval = null;
+let timeLeft = 900;
+let submitted = false;
+let lastScore = 0, lastTotal = 0;
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function openTest(evt, mode) {
+  if (evt) evt.preventDefault();
+  currentMode = mode;
+  userAnswers = {};
+  submitted = false;
+
+  clearInterval(timerInterval);
+  timerInterval = null;
+
+  document.getElementById('test-overlay').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  document.getElementById('send-block').style.display = 'none';
+  document.getElementById('send-status').textContent = '';
+  document.getElementById('test-restart').style.display = 'none';
+  const ybtn = document.getElementById('yandex-submit-btn');
+  ybtn.disabled = false;
+  ybtn.textContent = 'Send result to teacher';
+
+  if (mode === 'exam') {
+    examQuestions = shuffleArray([...M1_QUESTIONS]).slice(0, 10);
+    document.getElementById('test-title').textContent = 'Exam Mode — 10 Random Questions';
+    document.getElementById('test-timer').style.display = 'block';
+    timeLeft = 900;
+    updateTimer();
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimer();
+      if (timeLeft <= 0) submitTest();
+    }, 1000);
+  } else {
+    examQuestions = [...M1_QUESTIONS];
+    document.getElementById('test-title').textContent = 'Practice Test 1 — Foundations';
+    document.getElementById('test-timer').style.display = 'none';
+  }
+
+  renderQuestions();
+  document.getElementById('test-submit').style.display = 'block';
+}
+
+function updateTimer() {
+  const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+  const s = (timeLeft % 60).toString().padStart(2, '0');
+  document.getElementById('test-timer').textContent = `⏱ ${m}:${s}`;
+}
+
+function renderQuestions() {
+  let html = '';
+  examQuestions.forEach((q, idx) => {
+    html += `<div style="margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid #e3e7ee">
+      <p style="font-weight:700;margin:0 0 12px;font-size:16px">${idx + 1}. ${q.q}</p>`;
+    q.o.forEach((opt, oi) => {
+      const checked = userAnswers[idx] === oi ? 'checked' : '';
+      html += `<label style="display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:8px;margin-bottom:6px;cursor:pointer;background:#f6f7fa;transition:background 0.2s">
+        <input type="radio" name="q${idx}" value="${oi}" ${checked}
+               onchange="userAnswers[${idx}]=${oi};"
+               style="margin-top:4px"><span>${opt}</span></label>`;
+    });
+    html += '</div>';
+  });
+  document.getElementById('test-content').innerHTML = html;
+}
+
+function submitTest() {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  timerInterval = null;
+
+  const total = examQuestions.length;
+  let score = 0;
+  examQuestions.forEach((q, idx) => {
+    if (userAnswers[idx] === q.a) score++;
+  });
+  lastScore = score;
+  lastTotal = total;
+
+  const pct = total ? Math.round(score / total * 100) : 0;
+  let html = `<div style="padding:16px;border-radius:10px;background:#f0faf7;border:1px solid #0e7c66;margin-bottom:20px">
+    <div style="font-size:22px;font-weight:800">Score: ${score} / ${total}</div>
+    <div style="color:#5b6472">${pct}%</div>
+  </div>`;
+
+  examQuestions.forEach((q, idx) => {
+    const chosen = userAnswers[idx];
+    const ok = chosen === q.a;
+    html += `<div style="margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #e3e7ee">
+      <p style="font-weight:700;margin:0 0 8px">${idx + 1}. ${q.q}</p>`;
+    q.o.forEach((opt, oi) => {
+      let style = 'padding:8px 10px;border-radius:6px;margin-bottom:4px;';
+      let mark = '';
+      if (oi === q.a) { style += 'background:#e6f7ee;border:1px solid #0e7c66;'; mark = ' ✅'; }
+      if (oi === chosen && !ok) { style += 'background:#fdecec;border:1px solid #d64545;'; mark = ' ❌'; }
+      html += `<div style="${style}">${opt}${mark}</div>`;
+    });
+    if (q.e) {
+      html += `<div style="font-size:14px;color:#5b6472;margin-top:6px"><b>Explanation:</b> ${q.e}</div>`;
+    }
+    html += `</div>`;
+  });
+
+  document.getElementById('test-content').innerHTML = html;
+  document.getElementById('test-submit').style.display = 'none';
+  document.getElementById('test-timer').style.display = 'none';
+  document.getElementById('test-restart').style.display = 'block';
+
+  if (currentMode === 'exam') {
+    document.getElementById('send-block').style.display = 'block';
+  }
+}
+
+function sendToYandex() {
+  const nameInput = document.getElementById('student-name-input');
+  const statusEl = document.getElementById('send-status');
+  const btn = document.getElementById('yandex-submit-btn');
+
+  if (!nameInput.value.trim()) {
+    statusEl.textContent = '⚠️ Enter your name and group!';
+    statusEl.style.color = '#d64545';
+    return;
+  }
+
+  // Компактная строка ответов: "1A 2B* 3C ..." ( * = неверно, - = нет ответа )
+  const compact = examQuestions.map((q, idx) => {
+    const chosen = userAnswers[idx];
+    const letter = chosen === undefined ? '-' : String.fromCharCode(65 + chosen);
+    return `${idx + 1}${letter}${chosen === q.a ? '' : '*'}`;
+  }).join(' ');
+
+  const details = `Score ${lastScore}/${lastTotal}. Answers ( * = wrong, - = no answer ): ${compact}`;
+
+  const FORM_ID = '6b360fd190290206cf6b3302';
+  const FIELD_NAME = 'answer_short_text_9008997960056130';
+  const FIELD_SCORE = 'answer_short_text_9008997960081260';
+  const FIELD_DETAILS = 'answer_short_text_9008997960098464';
+
+  const params = new URLSearchParams({
+    [FIELD_NAME]: nameInput.value.trim(),
+    [FIELD_SCORE]: `${lastScore}/${lastTotal}`,
+    [FIELD_DETAILS]: details
+  });
+
+  const url = `https://forms.yandex.ru/u/${FORM_ID}/?${params.toString()}`;
+
+  if (url.length > 1800) {
+    statusEl.textContent = '⚠️ URL too long — reduce number of questions or shorten fields.';
+    statusEl.style.color = '#d64545';
+    return;
+  }
+
+  window.open(url, '_blank');
+  statusEl.textContent = '✅ Form opened in a new tab. Click "Submit" there.';
+  statusEl.style.color = '#0e7c66';
+  btn.disabled = true;
+  btn.textContent = 'Opened';
+}
+
+function closeTest() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById('test-overlay').style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+
+window.addEventListener('beforeunload', (e) => {
+  if (timerInterval && timeLeft > 0 && timeLeft < 900) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+</script>
+<!-- ================= TEST ENGINE END ================= -->
+
+</body>
+</html>
