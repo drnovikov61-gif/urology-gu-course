@@ -884,7 +884,7 @@ function submitTest() {
   document.getElementById('test-timer').style.display = 'none';
   document.getElementById('test-restart').style.display = 'block';
 
-  if (currentMode === 'exam') {
+    if (currentMode === 'exam' || currentMode === 'final') {
     document.getElementById('send-block').style.display = 'block';
   }
 }
