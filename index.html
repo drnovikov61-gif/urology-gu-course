@@ -772,13 +772,11 @@ function openTest(evt, mode, moduleNum) {
   ybtn.disabled = false;
   ybtn.textContent = 'Send result to teacher';
 
-  const bank = getBank(moduleNum);
-
-  if (mode === 'exam') {
-    examQuestions = shuffleArray([...bank]).slice(0, 10);
-    document.getElementById('test-title').textContent = 'Exam Mode M' + moduleNum + ' — 10 Random Questions';
+  if (mode === 'final') {
+    examQuestions = sampleFinalExam();
+    document.getElementById('test-title').textContent = 'Final Comprehensive Exam — 20 Random Questions';
     document.getElementById('test-timer').style.display = 'block';
-    timeLeft = 900;
+    timeLeft = 1800;
     updateTimer();
     timerInterval = setInterval(() => {
       timeLeft--;
@@ -786,9 +784,23 @@ function openTest(evt, mode, moduleNum) {
       if (timeLeft <= 0) submitTest();
     }, 1000);
   } else {
-    examQuestions = [...bank];
-    document.getElementById('test-title').textContent = 'Practice Test ' + moduleNum;
-    document.getElementById('test-timer').style.display = 'none';
+    const bank = getBank(moduleNum);
+    if (mode === 'exam') {
+      examQuestions = shuffleArray([...bank]).slice(0, 10);
+      document.getElementById('test-title').textContent = 'Exam Mode M' + moduleNum + ' — 10 Random Questions';
+      document.getElementById('test-timer').style.display = 'block';
+      timeLeft = 900;
+      updateTimer();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+        if (timeLeft <= 0) submitTest();
+      }, 1000);
+    } else {
+      examQuestions = [...bank];
+      document.getElementById('test-title').textContent = 'Practice Test ' + moduleNum;
+      document.getElementById('test-timer').style.display = 'none';
+    }
   }
 
   renderQuestions();
