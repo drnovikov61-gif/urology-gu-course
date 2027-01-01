@@ -725,6 +725,16 @@ function getBank(moduleNum) {
   return M5_QUESTIONS;
 }
 
+function sampleFinalExam() {
+  const banks = [M1_QUESTIONS, M2_QUESTIONS, M3_QUESTIONS, M4_QUESTIONS, M5_QUESTIONS];
+  const picked = [];
+  banks.forEach(bank => {
+    const shuffled = shuffleArray([...bank]);
+    picked.push(...shuffled.slice(0, 4));
+  });
+  return shuffleArray(picked);
+}
+  
 let currentMode = 'practice';
 let currentModule = 1;
 let examQuestions = [];
