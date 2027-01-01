@@ -868,10 +868,11 @@ function submitTest() {
 
 function sendToYandex() {
   const nameInput = document.getElementById('student-name-input');
+  const groupInput = document.getElementById('student-group-input');
   const statusEl = document.getElementById('send-status');
   const btn = document.getElementById('yandex-submit-btn');
 
-  if (!nameInput.value.trim()) {
+  if (!nameInput.value.trim() || !groupInput.value.trim()) {
     statusEl.textContent = '⚠️ Enter your name and group!';
     statusEl.style.color = '#d64545';
     return;
@@ -888,7 +889,8 @@ function sendToYandex() {
 
   const payload = {
     name: nameInput.value.trim(),
-    module: 'Module ' + currentModule,
+    group: groupInput.value.trim(),
+    module: (currentMode === 'final') ? 'Final Comprehensive Exam' : ('Module ' + currentModule),
     score: `${lastScore}/${lastTotal}`,
     details: details
   };
@@ -899,12 +901,10 @@ function sendToYandex() {
   btn.textContent = 'Sending...';
   statusEl.textContent = '';
 
-    fetch(GAS_URL, {
+  fetch(GAS_URL, {
     method: 'POST',
     mode: 'no-cors',
-    headers: {
-      'Content-Type': 'text/plain;charset=utf-8'
-    },
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(payload)
   })
   .then(() => {
@@ -919,7 +919,6 @@ function sendToYandex() {
     btn.textContent = 'Retry';
   });
 }
-
 function closeTest() {
   clearInterval(timerInterval);
   timerInterval = null;
